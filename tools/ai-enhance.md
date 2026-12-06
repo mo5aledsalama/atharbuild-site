@@ -1,7 +1,7 @@
 # AI image enhancement for atharbuild.com
 
-Goal: every project image on the site upgraded in Gemini to the "Fayz AlQahtani" look
-(images/fayz/*): photorealistic, warm cinematic lighting, sharper detail, and elegant Saudi
+Goal: every project image on the site upgraded in Gemini to the "neoclassic reception" look
+(images/neoclassic-reception/*): photorealistic, warm cinematic lighting, sharper detail, and elegant Saudi
 people (thobe/shemagh, abaya/hijab) naturally moving in the space. Every project must end
 with at least 2 images.
 
