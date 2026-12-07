@@ -1,6 +1,6 @@
 # ATHAR Al-Mudmak — موقع atharbuild.com
 
-الموقع كله في `index.html`. أي push على فرع `main` بيشغّل GitHub Action
+الموقع كله في `index.html`. صفحات المشاريع وصفحة `/facades/` والـ sitemap بتتولد بـ `python3 tools/genpages.py` (صفحة الواجهات من `tools/facades-body.html`، وكود التتبع من `tools/track.html`). أي push على فرع `main` بيشغّل GitHub Action
 (`.github/workflows/deploy.yml`) ينشر الموقع على GitHub Pages تلقائيًا، والدومين
 atharbuild.com بيشاور عليه.
 
