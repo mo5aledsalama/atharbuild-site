@@ -78,7 +78,7 @@ foreach ($m in $rx.Matches($src)) {
 <link rel="icon" type="image/png" href="/images/site/603319a82a.png">
 <meta name="theme-color" content="#182824">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="أثر المدماك — ATHAR Al-Midmak">
+<meta property="og:site_name" content="أثر المدماك — ATHAR AL-MUDMAK">
 <meta property="og:title" content="$(Attr $title)">
 <meta property="og:description" content="$(Attr $lead)">
 <meta property="og:url" content="$url">
