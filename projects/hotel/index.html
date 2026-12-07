@@ -414,6 +414,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
       <li><a href="/#services" data-link><span class="ar">الخدمات</span><span class="en" hidden>Services</span></a></li>
       <li><a href="/#projects" data-link><span class="ar">المشاريع</span><span class="en" hidden>Work</span></a></li>
       <li><a href="/#execution" data-link><span class="ar">التنفيذ</span><span class="en" hidden>On Site</span></a></li>
+      <li><a href="/facades/"><span class="ar">الواجهات</span><span class="en" hidden>Facades</span></a></li>
       <li><a href="/#contact" data-link><span class="ar">تواصل</span><span class="en" hidden>Contact</span></a></li>
     </ul>
     <div class="navright">
@@ -437,6 +438,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     <li><a href="/#services" data-link><span class="ar">الخدمات</span><span class="en" hidden>Services</span></a></li>
     <li><a href="/#projects" data-link><span class="ar">المشاريع</span><span class="en" hidden>Work</span></a></li>
     <li><a href="/#execution" data-link><span class="ar">التنفيذ</span><span class="en" hidden>On Site</span></a></li>
+      <li><a href="/facades/"><span class="ar">الواجهات</span><span class="en" hidden>Facades</span></a></li>
     <li><a href="/#contact" data-link><span class="ar">تواصل</span><span class="en" hidden>Contact</span></a></li>
   </ul>
   <div class="mobilemenu-foot">
@@ -605,5 +607,24 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   });
 })();
 </script>
+<!-- athar:track (edit tools/track.html, then run tools/genpages.py) -->
+<script>
+(function(){
+  var GA_ID = ''; // Google Analytics 4 measurement ID (G-XXXXXXX). Empty = off.
+  if (GA_ID) {
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA_ID);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a || !window.gtag) return;
+    gtag('event', 'whatsapp_click', { page_path: location.pathname + location.hash, link_place: a.getAttribute('data-wa') || a.className || 'link' });
+  }, true);
+})();
+</script>
+<!-- /athar:track -->
 </body>
 </html>

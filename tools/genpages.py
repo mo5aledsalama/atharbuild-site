@@ -4,6 +4,13 @@
 import json, os, re, datetime, html as _h
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
+track = open(os.path.join(root, 'tools', 'track.html'), encoding='utf-8').read().strip()
+_ti = src.find('<!-- athar:track'); _tj = src.find('<!-- /athar:track -->')
+if _ti >= 0:
+    src = src[:_ti] + track + src[_tj + len('<!-- /athar:track -->'):]
+else:
+    src = src.replace('</html>', track + '\n</html>', 1) if '</body>' not in src else src.replace('</body>', track + '\n</body>', 1)
+open(os.path.join(root, 'index.html'), 'w', encoding='utf-8', newline='\n').write(src)
 skip = {'office'}
 
 def between(s, a, b):
@@ -83,12 +90,70 @@ for m in re.finditer(r'<!-- =+ PROJECT: [^\n]*-->\s*<section class="view" id="vi
 </div>
 {navjs}
 {motion}
+{track}
 </body>
 </html>'''
     os.makedirs(os.path.join(root, 'projects', slug), exist_ok=True)
     open(os.path.join(root, 'projects', slug, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
     urls.append(url)
     print(slug, '|', strip(h1))
+
+# Landing page: /facades/ (body in tools/facades-body.html)
+fb = rootify(open(os.path.join(root, 'tools', 'facades-body.html'), encoding='utf-8').read().strip())
+f_url = 'https://atharbuild.com/facades/'
+f_title = 'تنفيذ واجهات الفلل في الرياض | حجر، GRC، كلادينج — أثر المدماك'
+f_desc = 'تنفيذ وترميم واجهات الفلل في الرياض بالحجر الطبيعي والـ GRC والكلادينج، من التصور ثلاثي الأبعاد والعيّنات إلى التركيب والتسليم بإشراف هندسي. اطلب معاينة.'
+faq = [(strip(q), strip(a)) for q, a in re.findall(r'<summary><span class="ar">(.*?)</span>.*?</summary><p><span class="ar">(.*?)</span>', fb, re.S)]
+f_ld = json.dumps([
+  {'@context': 'https://schema.org', '@type': 'Service', 'serviceType': 'تنفيذ واجهات الفلل', 'name': 'تنفيذ واجهات الفلل في الرياض',
+   'provider': {'@type': 'HomeAndConstructionBusiness', 'name': 'أثر المدماك', 'alternateName': 'ATHAR AL-MUDMAK', 'url': 'https://atharbuild.com/', 'telephone': '+966580714346'},
+   'areaServed': {'@type': 'City', 'name': 'Riyadh'}, 'url': f_url},
+  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+   {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+], ensure_ascii=False, separators=(',', ':'))
+f_css = '<style>.faq details{border-top:1px solid rgba(0,0,0,.12); padding:16px 0}.faq summary{cursor:pointer; font-weight:600; font-size:17px}.faq details p{margin:10px 0 0; opacity:.85}.view section{padding-top:18px}</style>'
+page = f'''<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{attr(f_title)}</title>
+<meta name="description" content="{attr(f_desc)}">
+<link rel="canonical" href="{f_url}">
+<link rel="icon" type="image/png" href="/images/site/603319a82a.png">
+<meta name="theme-color" content="#182824">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أثر المدماك — ATHAR AL-MUDMAK">
+<meta property="og:title" content="{attr(f_title)}">
+<meta property="og:description" content="{attr(f_desc)}">
+<meta property="og:url" content="{f_url}">
+<meta property="og:image" content="https://atharbuild.com/images/onsite/developer-villa-finished.jpg">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{f_ld}</script>
+{fonts}
+{css}
+{f_css}
+</head>
+<body>
+<div class="page" dir="rtl" id="page">
+{header}
+{menu}
+<main>
+{fb}
+</main>
+{footer}
+{wa}
+</div>
+{navjs}
+{motion}
+{track}
+</body>
+</html>'''
+os.makedirs(os.path.join(root, 'facades'), exist_ok=True)
+open(os.path.join(root, 'facades', 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
+urls.insert(0, f_url)
+print('facades | landing page')
 
 # Redirect stubs: old URL -> new URL (GitHub Pages has no server-side redirects)
 rp = os.path.join(root, 'tools', 'redirects.json')
