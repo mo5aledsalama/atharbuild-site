@@ -1,0 +1,67 @@
+<section class="view" id="view-calculator">
+  <div class="pagehero wrap">
+    <span class="eyebrow">FINISHING MATERIALS CALCULATOR</span>
+    <h1><span class="ar">حاسبة كميات مواد التشطيب</span><span class="en" hidden>Finishing Materials Calculator</span></h1>
+  </div>
+  <section class="q-sec">
+    <div class="wrap">
+      <p class="lead">
+        <span class="ar">أدخل مقاسات الغرف واحصل على قائمة شراء كاملة: أسمنت وبلاط وجبس ودهان وعزل وتأسيس، بالهالك وعدد العبوات. مجانًا وبدون تسجيل.</span>
+        <span class="en" hidden>Enter your room sizes and get a full buying list: cement, tiles, gypsum, paint, waterproofing and first fix, with waste and pack counts. Free, no sign-up.</span>
+      </p>
+      <h2><span class="ar">1. اختر أقرب نموذج لبيتك</span><span class="en" hidden>1. Pick the closest starting point</span></h2>
+      <div class="q-start" id="qStart">
+        <button type="button" data-plan="flat"><b><span class="ar">شقة</span><span class="en" hidden>Apartment</span></b><span class="ar">3 غرف، نحو 140 م²</span><span class="en" hidden>3 rooms, about 140 m²</span></button>
+        <button type="button" data-plan="v300"><b><span class="ar">فيلا 300 م²</span><span class="en" hidden>Villa 300 m²</span></b><span class="ar">دوران، 4 غرف نوم</span><span class="en" hidden>Two floors, 4 bedrooms</span></button>
+        <button type="button" data-plan="v450"><b><span class="ar">فيلا 450 م²</span><span class="en" hidden>Villa 450 m²</span></b><span class="ar">دوران، 5 غرف نوم</span><span class="en" hidden>Two floors, 5 bedrooms</span></button>
+        <button type="button" data-plan="v600"><b><span class="ar">فيلا 600 م²</span><span class="en" hidden>Villa 600 m²</span></b><span class="ar">دوران، صالتان، 5 غرف نوم</span><span class="en" hidden>Two floors, 2 living rooms, 5 bedrooms</span></button>
+        <button type="button" data-plan="empty"><b><span class="ar">أبدأ من الصفر</span><span class="en" hidden>Start empty</span></b><span class="ar">أدخل كل غرفة بنفسي</span><span class="en" hidden>I will add each room</span></button>
+      </div>
+      <p class="q-note" id="qSwap" role="status" hidden></p>
+    </div>
+  </section>
+
+  <div id="qBody" hidden>
+    <section class="q-sec">
+      <div class="wrap">
+        <h2><span class="ar">2. عدّل الغرف</span><span class="en" hidden>2. Adjust the rooms</span></h2>
+        <p class="q-note"><span class="ar">اضغط على الغرفة لتغيير مقاسها وتشطيبها. كل المقاسات بالمتر، والأرقام للغرفة الواحدة.</span><span class="en" hidden>Tap a room to change its size and finishes. All sizes are in metres, for one room.</span></p>
+        <div id="qRooms"></div>
+        <button type="button" class="btn btn-olive" id="qAdd"><span class="ar">أضف غرفة</span><span class="en" hidden>Add a room</span></button>
+      </div>
+    </section>
+    <section class="q-sec">
+      <div class="wrap">
+        <h2><span class="ar">3. البلاط والسطح والدرج</span><span class="en" hidden>3. Tiles, roof and stairs</span></h2>
+        <p class="q-note"><span class="ar">في نماذج الفلل قدّرنا هذه الأرقام من مساحة البناء. غيّرها إذا عندك المخطط، واترك الفارغ إذا البند غير مطلوب.</span><span class="en" hidden>In the villa models these figures are estimated from the built area. Replace them if you have drawings, and leave a field empty if you do not need the item.</span></p>
+        <div id="qExt"></div>
+      </div>
+    </section>
+    <section class="q-sec" id="qOut">
+      <div class="wrap">
+        <div class="q-print"><b>أثر المدماك · ATHAR AL-MUDMAK</b><span dir="ltr">atharbuild.com/calculator · +966 58 071 4346</span></div>
+        <h2><span class="ar">4. قائمة المواد</span><span class="en" hidden>4. Your materials list</span></h2>
+        <div class="q-big" id="qBig"></div>
+        <div id="qList"></div>
+        <p class="q-warn"><span class="ar">الكميات تقديرية للتخطيط، وليست عرض سعر ولا مستندًا تعاقديًا. قد تختلف حسب المخططات والمواصفات وحالة الموقع، فلا تعتمد عليها في الشراء قبل القياس الميداني.</span><span class="en" hidden>Quantities are planning estimates, not a quotation or a contract document. They vary with drawings, specifications and site conditions, so do not buy from them before a site measurement.</span></p>
+        <div class="q-act">
+          <a class="btn btn-copper" id="qWa" data-wa="calculator" href="https://wa.me/966580714346" target="_blank" rel="noopener"><span class="ar">اطلب معاينة وتدقيق الكميات</span><span class="en" hidden>Book a site visit to verify</span></a>
+          <button type="button" class="btn q-line" id="qPrint"><span class="ar">اطبع أو احفظ PDF</span><span class="en" hidden>Print or save PDF</span></button>
+          <button type="button" class="btn q-line" id="qCsv"><span class="ar">نزّل لإكسل</span><span class="en" hidden>Download for Excel</span></button>
+          <span class="q-note" id="qMsg" role="status"></span>
+        </div>
+        <details class="q-adv" id="qAdv"><summary><span class="ar">للمهندسين: عدّل السماكات ومعدلات الاستهلاك</span><span class="en" hidden>For engineers: edit thicknesses and consumption rates</span></summary><div class="q-grid" id="qRates"></div><button type="button" class="btn q-line" id="qReset"><span class="ar">أعد الأرقام الأصلية</span><span class="en" hidden>Restore default rates</span></button></details>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div class="wrap faq">
+      <h2><span class="ar">أسئلة عن الحاسبة</span><span class="en" hidden>About the calculator</span></h2>
+      <details><summary><span class="ar">من أين جاءت معدلات الاستهلاك؟</span><span class="en" hidden>Where do the rates come from?</span></summary><p><span class="ar">من نشرات منتجات مثل سيكا وجوتن وكناوف، ومن مواصفات خلطات المونة المنشورة، ومعها تقديرات هندسية لبنود مثل الأسلاك والمواسير. البنود التقديرية مكتوب جنبها «تقديري».</span><span class="en" hidden>From product data sheets such as Sika, Jotun and Knauf, and published mortar mix standards, plus engineering estimates for items such as wiring and pipes. Estimated items are marked "estimate".</span></p></details>
+      <details><summary><span class="ar">هل الكميات تشمل الهالك؟</span><span class="en" hidden>Is waste included?</span></summary><p><span class="ar">نعم. لكل مادة نسبة هالك تظهر عند فتح تفاصيلها، وتزيد تلقائيًا مع البلاط الكبير والتركيب المائل، ثم يُقرّب الناتج لأقرب عبوة كاملة.</span><span class="en" hidden>Yes. Each material has a waste percentage shown in its details. It rises automatically for large tiles and diagonal layouts, and the result is rounded up to full packs.</span></p></details>
+      <details><summary><span class="ar">ما الذي لا تحسبه الحاسبة؟</span><span class="en" hidden>What is not covered?</span></summary><p><span class="ar">الأسعار وأجور التركيب، ولوحات الكهرباء والكيابل الرئيسية، وسباكة المطبخ والخزانات، والتكييف المركزي، والألمنيوم، وتثبيت الحجر. هذه تحتاج مخططات أو معاينة.</span><span class="en" hidden>Prices and labour, electrical panels and main cables, kitchen and tank plumbing, central air conditioning, aluminium and stone fixing. These need drawings or a site visit.</span></p></details>
+      <details><summary><span class="ar">هل تُحفظ بياناتي؟</span><span class="en" hidden>Is my data stored?</span></summary><p><span class="ar">المقاسات تُحفظ في متصفحك أنت فقط لتكمل لاحقًا، ولا تصلنا إلا إذا أرسلتها بنفسك على واتساب.</span><span class="en" hidden>Sizes are saved only in your own browser so you can continue later. They reach us only if you send them on WhatsApp yourself.</span></p></details>
+    </div>
+  </section>
+</section>

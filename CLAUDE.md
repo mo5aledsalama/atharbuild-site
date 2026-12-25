@@ -7,7 +7,8 @@ Static website for ATHAR AL-MUDMAK (أثر المدماك), villa facades and fi
 ## How it works
 - `index.html` is the source for the home page and every project (each project is a `view-project-<slug>` section).
 - `tools/facades-body.html` is the source for `/facades/`. `tools/track.html` is the analytics code.
-- `python3 tools/genpages.py` generates `projects/<slug>/index.html`, `facades/index.html` and `sitemap.xml`. Run it after changing any source above.
+- `tools/calculator-body.html`, `calculator.css`, `calculator-engine.js` (formulas and rates) and `calculator-ui.js` are the source for `/calculator/`.
+- `python3 tools/genpages.py` generates `projects/<slug>/index.html`, `facades/index.html`, `calculator/index.html` and `sitemap.xml`. Run it after changing any source above.
 - **Do not edit the generated pages by hand;** the next run overwrites them.
 - `tools/redirects.json` maps old project addresses to new ones. When a slug is renamed, add the old one here so old links keep working.
 

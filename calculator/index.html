@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة كميات مواد التشطيب للفلل والشقق | أثر المدماك</title>
+<meta name="description" content="احسب كميات مواد تشطيب بيتك مجانًا: أسمنت وبلاط وجبس بورد ودهان وعزل وتأسيس، بالهالك وعدد العبوات، من مقاسات الغرف. بدون تسجيل.">
+<link rel="canonical" href="https://atharbuild.com/calculator/">
+<link rel="icon" type="image/png" href="/images/site/603319a82a.png">
+<meta name="theme-color" content="#182824">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أثر المدماك — ATHAR AL-MUDMAK">
+<meta property="og:title" content="حاسبة كميات مواد التشطيب للفلل والشقق | أثر المدماك">
+<meta property="og:description" content="احسب كميات مواد تشطيب بيتك مجانًا: أسمنت وبلاط وجبس بورد ودهان وعزل وتأسيس، بالهالك وعدد العبوات، من مقاسات الغرف. بدون تسجيل.">
+<meta property="og:url" content="https://atharbuild.com/calculator/">
+<meta property="og:image" content="https://atharbuild.com/images/onsite/developer-villa-finished.jpg">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة كميات مواد التشطيب","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":["ar","en"],"isAccessibleForFree":true,"url":"https://atharbuild.com/calculator/","provider":{"@type":"HomeAndConstructionBusiness","name":"أثر المدماك","alternateName":"ATHAR AL-MUDMAK","url":"https://atharbuild.com/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"للمهندسين: عدّل السماكات ومعدلات الاستهلاك","acceptedAnswer":{"@type":"Answer","text":"من نشرات منتجات مثل سيكا وجوتن وكناوف، ومن مواصفات خلطات المونة المنشورة، ومعها تقديرات هندسية لبنود مثل الأسلاك والمواسير. البنود التقديرية مكتوب جنبها «تقديري»."}},{"@type":"Question","name":"هل الكميات تشمل الهالك؟","acceptedAnswer":{"@type":"Answer","text":"نعم. لكل مادة نسبة هالك تظهر عند فتح تفاصيلها، وتزيد تلقائيًا مع البلاط الكبير والتركيب المائل، ثم يُقرّب الناتج لأقرب عبوة كاملة."}},{"@type":"Question","name":"ما الذي لا تحسبه الحاسبة؟","acceptedAnswer":{"@type":"Answer","text":"الأسعار وأجور التركيب، ولوحات الكهرباء والكيابل الرئيسية، وسباكة المطبخ والخزانات، والتكييف المركزي، والألمنيوم، وتثبيت الحجر. هذه تحتاج مخططات أو معاينة."}},{"@type":"Question","name":"هل تُحفظ بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"المقاسات تُحفظ في متصفحك أنت فقط لتكمل لاحقًا، ولا تصلنا إلا إذا أرسلتها بنفسك على واتساب."}}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Multi-page editorial site: a sticky header with real page navigation (hash-routed views,
+   not anchor-scroll), full-bleed photography, thin copper "trace" rules as section dividers. */
+:root{
+  --ivory:#F4EFE5;
+  --olive:#182824;
+  --olive-soft:#223531;
+  --copper:#B27F56;
+  --stone:#D9C7AC;
+  --grey:#68685F;
+  --whatsapp:#25D366;
+  --font-ar: 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-en: 'Noto Sans', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ivory:#15201D; --olive:#F4EFE5; --olive-soft:#E7E0D3;
+    --copper:#C9956A; --stone:#3A4A43; --grey:#A9A89C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ivory:#15201D; --olive:#F4EFE5; --olive-soft:#E7E0D3;
+  --copper:#C9956A; --stone:#3A4A43; --grey:#A9A89C;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--ivory)}
+.page{font-family:var(--font-ar); color:var(--olive); background:var(--ivory); line-height:1.7; min-height:100vh}
+.page[dir="ltr"]{font-family:var(--font-en)}
+.wrap{max-width:1040px; margin:0 auto; padding-inline:20px}
+.wrap-narrow{max-width:760px; margin:0 auto; padding-inline:20px}
+a{color:inherit}
+img{display:block; width:100%; height:auto; border-radius:2px}
+button{font-family:inherit}
+[hidden]{display:none!important}
+
+/* ---------- header ---------- */
+header.nav{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
+  background:color-mix(in srgb, var(--ivory) 92%, transparent);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid color-mix(in srgb, var(--grey) 25%, transparent);
+}
+.nav-inner{max-width:1040px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; flex:none}
+.brand-logo{height:50px; width:auto}
+.brand-word{font-family:var(--font-en); font-weight:700; font-size:19px; letter-spacing:.08em; direction:ltr; color:var(--olive)}
+.navlinks{display:flex; gap:26px; font-size:14px; list-style:none; margin:0; padding:0}
+.navlinks a{text-decoration:none; opacity:.78; padding-block:4px; border-bottom:2px solid transparent}
+.navlinks a:hover{opacity:1; color:var(--copper)}
+.navlinks a[aria-current="page"]{opacity:1; color:var(--copper); border-color:var(--copper)}
+.navright{display:flex; align-items:center; gap:10px}
+.navphone{font-family:var(--font-en); direction:ltr; font-size:13px; border:1px solid var(--copper); color:var(--copper); border-radius:999px; padding:6px 14px; white-space:nowrap; text-decoration:none}
+.langbtn{font-family:var(--font-en); font-size:12px; letter-spacing:.06em; border:1px solid var(--grey); color:var(--olive); background:transparent; border-radius:999px; padding:6px 12px; cursor:pointer; white-space:nowrap}
+.langbtn:hover{border-color:var(--copper); color:var(--copper)}
+.hamburger{display:none; flex:none; width:38px; height:38px; border:1px solid var(--grey); border-radius:8px; background:transparent; cursor:pointer; position:relative}
+.hamburger span, .hamburger span::before, .hamburger span::after{content:""; position:absolute; inset-inline-start:9px; width:20px; height:2px; background:var(--olive); transition:transform .2s}
+.hamburger span{top:18px}
+.hamburger span::before{top:-6px}
+.hamburger span::after{top:6px}
+@media (max-width:980px){
+  .navlinks, .navright .navphone{display:none}
+  .hamburger{display:block}
+  .brand-word{font-size:16px}
+}
+
+/* mobile menu overlay */
+.mobilemenu{position:fixed; inset:0; z-index:40; background:var(--ivory); display:flex; flex-direction:column; padding:18px 20px}
+.mobilemenu-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px}
+.mobilemenu-close{width:38px; height:38px; border:1px solid var(--grey); border-radius:8px; background:transparent; cursor:pointer; font-size:18px; color:var(--olive)}
+.mobilemenu ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
+.mobilemenu a{display:block; padding:16px 4px; font-size:20px; text-decoration:none; color:var(--olive); border-bottom:1px solid color-mix(in srgb, var(--grey) 25%, transparent)}
+.mobilemenu a[aria-current="page"]{color:var(--copper)}
+.mobilemenu-foot{margin-top:auto; display:flex; flex-direction:column; gap:14px}
+.mobilemenu .navphone{align-self:flex-start}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden}
+.hero img{width:100%; height:min(82vh,660px); object-fit:cover; border-radius:0}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, color-mix(in srgb, var(--olive) 90%, transparent) 0%, color-mix(in srgb, var(--olive) 14%, transparent) 55%, color-mix(in srgb, var(--olive) 42%, transparent) 100%); pointer-events:none}
+.hero-content{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:0 20px 40px}
+.hero-inner{max-width:1040px; margin:0 auto; width:100%}
+.hero-eyebrow{font-family:var(--font-en); color:var(--stone); letter-spacing:.22em; font-size:12px; margin:0 0 14px; direction:ltr; text-align:end}
+.hero h1{font-weight:700; font-size:clamp(30px,6vw,50px); line-height:1.25; color:#F4EFE5; margin:0 0 14px; text-wrap:balance; max-width:16ch}
+.hero p{color:#D9C7AC; font-size:15px; max-width:48ch; margin:0 0 22px}
+.hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; padding:12px 22px; border-radius:3px; text-decoration:none; border:1px solid transparent; cursor:pointer}
+.btn-copper{background:var(--copper); color:#1A120B}
+.btn-outline{border-color:color-mix(in srgb, #F4EFE5 55%, transparent); color:#F4EFE5}
+.btn-olive{background:var(--olive); color:var(--ivory)}
+
+/* page hero (non-home) */
+.pagehero{padding:52px 0 10px}
+.pagehero .eyebrow{font-family:var(--font-en); font-size:12px; letter-spacing:.2em; color:var(--copper); direction:ltr}
+.pagehero h1{font-size:clamp(26px,5vw,38px); margin:10px 0 0; font-weight:700}
+
+/* ---------- trace rule ---------- */
+.trace{display:flex; align-items:center; gap:10px; margin:0 0 18px}
+.trace .dot{width:7px; height:7px; background:var(--copper); border-radius:1px; flex:none}
+.trace .line{height:1px; background:color-mix(in srgb, var(--copper) 55%, transparent); flex:1}
+.trace .label{font-family:var(--font-en); font-size:12px; letter-spacing:.2em; color:var(--copper); direction:ltr; white-space:nowrap}
+
+section{padding-block:60px}
+section h2{font-weight:700; font-size:clamp(22px,4vw,30px); margin:0 0 18px; text-wrap:balance}
+.lead{font-size:16px; color:var(--olive-soft); max-width:62ch; margin:0 0 30px}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:color-mix(in srgb, var(--grey) 30%, transparent); border:1px solid color-mix(in srgb, var(--grey) 30%, transparent); margin-top:10px}
+.pillar{background:var(--ivory); padding:22px 16px; min-width:0}
+.pillar .num{font-family:var(--font-en); font-size:12px; color:var(--copper); letter-spacing:.14em; margin-bottom:10px; display:block}
+.pillar h3{font-size:15px; font-weight:700; margin:0 0 6px}
+.pillar p{font-size:13px; color:var(--grey); margin:0}
+@media (max-width:680px){.pillars{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- services ---------- */
+.services{display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:10px}
+.service{border-inline-start:2px solid var(--copper); padding-inline-start:18px; min-width:0}
+.service .num{font-family:var(--font-en); font-size:12px; color:var(--copper); letter-spacing:.14em; display:block; margin-bottom:10px}
+.service h3{font-size:18px; margin:0 0 10px}
+.service p{font-size:14px; color:var(--olive-soft); margin:0}
+@media (max-width:820px){.services{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+/* services mini (home teaser) */
+.services-mini{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:10px}
+.service-mini{background:var(--ivory); border:1px solid color-mix(in srgb, var(--grey) 28%, transparent); padding:20px; min-width:0}
+.service-mini h3{font-size:15px; margin:0 0 8px}
+.service-mini p{font-size:13px; color:var(--grey); margin:0}
+@media (max-width:680px){.services-mini{grid-template-columns:1fr}}
+
+/* ---------- project cards (big, single photo, eye-catching) ---------- */
+.projects-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:10px}
+.projects-grid.featured{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.projects-grid, .projects-grid.featured{grid-template-columns:1fr}}
+.pcard{position:relative; display:block; text-decoration:none; color:inherit}
+.frame{position:relative; padding:12px}
+.frame::before,.frame::after,.frame .c2,.frame .c3{content:""; position:absolute; width:24px; height:24px; border-color:var(--copper); border-style:solid; border-width:0}
+.frame::before{top:0; left:0; border-top-width:2px; border-left-width:2px}
+.frame::after{bottom:0; right:0; border-bottom-width:2px; border-right-width:2px}
+.frame .c2{top:0; right:0; border-top-width:2px; border-right-width:2px}
+.frame .c3{bottom:0; left:0; border-bottom-width:2px; border-left-width:2px}
+.frame img{border-radius:1px; aspect-ratio:4/3; object-fit:cover}
+.pcard .meta{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:16px}
+.pcard h3{font-size:19px; margin:0 0 6px}
+.pcard .loc{font-size:13px; color:var(--grey)}
+.pcard .tag{font-family:var(--font-en); direction:ltr; font-size:10px; letter-spacing:.14em; color:var(--copper); border:1px solid var(--copper); border-radius:999px; padding:4px 11px; white-space:nowrap; flex:none}
+
+/* ---------- project detail gallery ---------- */
+.pgallery{display:grid; grid-template-columns:3fr 2fr; gap:14px; margin:26px 0 8px}
+.pgallery .g-main{grid-row:span 2; min-width:0}
+.pgallery.triple .g-main{grid-row:span 3}
+.pgallery .g-sub{min-width:0}
+.pgallery img{width:100%; height:100%; object-fit:cover; border-radius:1px; display:block}
+.pgallery .g-main img{aspect-ratio:4/3}
+.pgallery .g-sub img{aspect-ratio:4/3}
+.pgallery.single{grid-template-columns:1fr}
+.pgallery.single .g-main{grid-row:auto}
+.pgallery.single img{aspect-ratio:16/9}
+@media (max-width:680px){
+  .pgallery{grid-template-columns:1fr}
+  .pgallery .g-main{grid-row:auto}
+}
+.pmore{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0 8px}
+.pmore img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:1px}
+@media (max-width:680px){.pmore{grid-template-columns:1fr 1fr}}
+.project-meta-row{display:flex; gap:32px; flex-wrap:wrap; margin:28px 0 8px; padding:20px 0; border-top:1px solid color-mix(in srgb, var(--grey) 25%, transparent); border-bottom:1px solid color-mix(in srgb, var(--grey) 25%, transparent)}
+.project-meta-row .k{font-family:var(--font-en); font-size:11px; letter-spacing:.14em; color:var(--copper); display:block; margin-bottom:6px; direction:ltr; text-align:start}
+.project-meta-row .v{font-size:14px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px}
+.contact-item{min-width:0}
+.contact-item .k{font-family:var(--font-en); font-size:11px; letter-spacing:.16em; color:var(--copper); display:block; margin-bottom:8px; direction:ltr; text-align:start}
+.contact-item .v{font-size:16px; direction:ltr; text-align:start; display:flex; align-items:center; gap:10px}
+.copybtn{font-family:var(--font-en); font-size:11px; border:1px solid var(--grey); color:var(--grey); background:transparent; border-radius:4px; padding:4px 9px; cursor:pointer}
+.copybtn:hover{border-color:var(--copper); color:var(--copper)}
+.copybtn:focus-visible, a:focus-visible, .btn:focus-visible, .langbtn:focus-visible, .hamburger:focus-visible{outline:2px solid var(--copper); outline-offset:2px}
+@media (max-width:620px){.contact-grid{grid-template-columns:1fr}}
+
+/* cta band */
+.ctaband{background:var(--olive); color:var(--ivory)}
+.ctaband .wrap{display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; padding-block:46px}
+.ctaband h2{margin:0; font-size:clamp(20px,3.6vw,28px)}
+.ctaband p{margin:6px 0 0; color:var(--stone); font-size:14px}
+
+footer{border-top:1px solid color-mix(in srgb, var(--grey) 30%, transparent); padding-block:28px}
+.footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px}
+.footer-logo{height:38px; width:auto; opacity:.9}
+.footer-meta{font-size:12px; color:var(--grey); font-family:var(--font-en); direction:ltr; letter-spacing:.06em}
+
+/* ---------- whatsapp fab ---------- */
+.wa-fab{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom,0px)); inset-inline-end:20px; width:54px; height:54px; border-radius:50%; background:var(--whatsapp); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:30; text-decoration:none}
+.wa-fab svg{width:28px; height:28px}
+.wa-fab:hover{filter:brightness(1.06)}
+
+@media (prefers-reduced-motion: no-preference){
+  .reveal{animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+}
+
+/* ---------- motion ---------- */
+.hero .hero-slide{position:absolute; top:0; left:0; height:100%; opacity:0; transition:opacity 1.6s ease}
+.hero .hero-slide.on{opacity:1}
+header.nav{transition:box-shadow .3s ease}
+header.nav.scrolled{box-shadow:0 6px 24px -14px rgba(0,0,0,.35)}
+.frame::before,.frame::after,.frame .c2,.frame .c3{transition:width .45s ease, height .45s ease}
+.pcard{transition:transform .45s ease}
+.pcard .frame img{transition:filter .45s ease}
+.pcard:hover{transform:translateY(-4px)}
+.pcard:hover .frame::before,.pcard:hover .frame::after,.pcard:hover .frame .c2,.pcard:hover .frame .c3{width:44px; height:44px}
+.pcard:hover .frame img{filter:brightness(1.06) saturate(1.05)}
+.pgallery .g-main,.pgallery .g-sub{overflow:hidden}
+.pgallery img{transition:transform .8s ease}
+.pgallery img:hover{transform:scale(1.04)}
+.pgallery img,.pmore img{cursor:zoom-in}
+.pmore img{transition:filter .4s ease, transform .4s ease}
+.pmore img:hover{filter:brightness(1.07); transform:translateY(-3px)}
+.btn{transition:transform .25s ease, filter .25s ease}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.06)}
+.trace .line{transform-origin:right center}
+.page[dir="ltr"] .trace .line{transform-origin:left center}
+
+/* lightbox */
+.lb{position:fixed; inset:0; z-index:60; background:rgba(12,18,16,.92); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s ease}
+.lb.open{opacity:1; pointer-events:auto}
+.lb img{max-width:92vw; max-height:84vh; width:auto; height:auto; border-radius:2px; transform:scale(.96); transition:transform .35s ease, opacity .25s ease; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb.open img{transform:none}
+.lb button{position:absolute; background:rgba(244,239,229,.12); color:#F4EFE5; border:1px solid rgba(244,239,229,.3); width:46px; height:46px; border-radius:50%; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center}
+.lb button:hover{background:rgba(178,127,86,.85)}
+.lb .lb-close{top:18px; right:18px}
+.lb .lb-prev{left:18px; top:50%; margin-top:-23px}
+.lb .lb-next{right:18px; top:50%; margin-top:-23px}
+.lb .lb-count{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#D9C7AC; font:12px var(--font-en); letter-spacing:.2em}
+
+@media (prefers-reduced-motion: no-preference){
+  .reveal{animation:none}
+  .rv{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1; transform:none}
+  .trace.rv .line{transform:scaleX(0); transition:transform 1.1s ease .15s}
+  .trace.rv.in .line{transform:scaleX(1)}
+  .view.entering{animation:viewIn .5s ease both}
+  @keyframes viewIn{from{opacity:0} to{opacity:1}}
+  .hero .kb{animation:kenburns 9s ease-out both}
+  @keyframes kenburns{from{transform:scale(1.08)} to{transform:scale(1)}}
+  .hero-inner > *{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-inner > *:nth-child(2){animation-delay:.12s}
+  .hero-inner > *:nth-child(3){animation-delay:.24s}
+  .hero-inner > *:nth-child(4){animation-delay:.36s}
+  @keyframes heroUp{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none}}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero .hero-slide{transition:none}
+  .pcard,.pgallery img,.pmore img,.btn{transition:none}
+}
+
+/* ---------- hover effects for buttons & links ---------- */
+.btn{position:relative; overflow:hidden; isolation:isolate}
+.btn::before{content:""; position:absolute; top:0; bottom:0; left:-75%; width:50%; z-index:-1; background:linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform:skewX(-20deg); transition:left .6s ease}
+.btn:hover::before,.btn:focus-visible::before{left:130%}
+.btn:hover,.btn:focus-visible{box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
+.btn-olive:hover,.btn-olive:focus-visible{background:color-mix(in srgb, var(--olive) 88%, var(--copper))}
+.btn-outline:hover,.btn-outline:focus-visible{background:rgba(244,239,229,.12); border-color:#F4EFE5}
+.btn:active{transform:translateY(0) scale(.98)}
+
+.navlinks a{position:relative; transition:opacity .25s ease, color .25s ease}
+.navlinks a::after{content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--copper); transform:scaleX(0); transition:transform .3s ease}
+.navlinks a:hover::after,.navlinks a:focus-visible::after{transform:scaleX(1)}
+.navlinks a[aria-current="page"]::after{display:none}
+
+.navphone,.langbtn,.copybtn{transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease}
+.navphone:hover,.navphone:focus-visible{background:var(--copper); color:#F4EFE5; transform:translateY(-1px)}
+.langbtn:hover,.langbtn:focus-visible{background:var(--copper); border-color:var(--copper); color:#F4EFE5; transform:translateY(-1px)}
+.copybtn:hover,.copybtn:focus-visible{background:var(--copper); border-color:var(--copper); color:#F4EFE5}
+
+.hamburger,.mobilemenu-close{transition:border-color .25s ease, background .25s ease}
+.hamburger:hover,.mobilemenu-close:hover{border-color:var(--copper); background:color-mix(in srgb, var(--copper) 12%, transparent)}
+.hamburger:hover span::before{transform:translateY(-2px)}
+.hamburger:hover span::after{transform:translateY(2px)}
+
+.mobilemenu a{transition:color .25s ease, padding .25s ease}
+.mobilemenu a:hover,.mobilemenu a:focus-visible{color:var(--copper); padding-inline-start:12px}
+
+.brand{transition:opacity .25s ease}
+.brand:hover{opacity:.82}
+
+.wa-fab{transition:transform .25s ease, box-shadow .25s ease, filter .25s ease}
+.wa-fab::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--whatsapp); opacity:0}
+.wa-fab:hover{transform:scale(1.08); box-shadow:0 8px 22px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion: no-preference){
+  .wa-fab:hover::after{animation:waRing 1.2s ease-out infinite}
+  @keyframes waRing{from{transform:scale(1); opacity:.7} to{transform:scale(1.6); opacity:0}}
+}
+
+.contact-item a,.lead a{transition:color .25s ease}
+.contact-item a:hover,.lead a:hover{color:var(--copper)}
+
+.lb button{transition:background .25s ease, transform .25s ease}
+.lb button:hover{transform:scale(1.08)}
+.lb .lb-prev:hover{transform:scale(1.08) translateX(-2px)}
+.lb .lb-next:hover{transform:scale(1.08) translateX(2px)}
+
+@media (prefers-reduced-motion: reduce){
+  .btn::before{display:none}
+  .navlinks a::after,.navphone,.langbtn,.wa-fab,.mobilemenu a{transition:none}
+}
+
+/* hero video reel */
+.hero .hero-video{position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease}
+.hero .hero-video.on{opacity:1}
+.hero.has-video .hero-slide{display:none}
+
+/* interior strip (home) */
+.istrip-sec{padding-bottom:30px}
+.istrip-head{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:22px}
+.istrip-head h2{margin:0 0 6px}
+.istrip-head p{margin:0; color:var(--grey); font-size:14px}
+.istrip{overflow:hidden; direction:ltr; -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)}
+.istrip-track{display:flex; gap:16px; width:max-content; padding-block:4px}
+.istrip-item{position:relative; flex:none; width:clamp(240px, 26vw, 340px); aspect-ratio:4/3; overflow:hidden; border-radius:2px; text-decoration:none; color:#F4EFE5}
+.istrip-item img{width:100%; height:100%; object-fit:cover; border-radius:0; transition:transform .8s ease}
+.istrip-item::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(24,40,36,.78), transparent 55%); transition:opacity .4s ease}
+.istrip-item > span{position:absolute; inset-inline:14px; bottom:12px; z-index:1; direction:rtl; text-align:right; font-size:13px; line-height:1.5; transform:translateY(4px); transition:transform .4s ease}
+.page[dir="ltr"] .istrip-item > span{direction:ltr; text-align:left}
+.istrip-item > span b{display:block; font-size:14px}
+.istrip-item > span > span{display:block; opacity:.8; font-size:12px}
+.istrip-item:hover img{transform:scale(1.06)}
+.istrip-item:hover > span{transform:none}
+@media (prefers-reduced-motion: no-preference){
+  .istrip-track{animation:istrip 105s linear infinite}
+  .istrip:hover .istrip-track{animation-play-state:paused}
+  @keyframes istrip{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+}
+@media (prefers-reduced-motion: reduce){
+  .istrip{overflow-x:auto}
+}
+
+/* footer legal info */
+.footer-info{display:flex; flex-direction:column; gap:4px; align-items:flex-end}
+.page[dir="ltr"] .footer-info{align-items:flex-start}
+.footer-legal{font-size:12px; color:var(--grey)}
+.footer-legal bdi{font-family:var(--font-en); letter-spacing:.04em}
+@media (max-width:620px){.footer-info{align-items:flex-start}}
+
+/* hero legibility: text sits above the dark overlay, which sits above the photos/videos */
+.hero::after{z-index:1; background:linear-gradient(0deg, rgba(24,40,36,.9) 0%, rgba(24,40,36,.45) 40%, rgba(24,40,36,.12) 62%, rgba(24,40,36,.4) 100%)}
+.hero-content{z-index:2}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero p{color:#EFE6D8; text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hero-eyebrow{color:#E6D6BE; text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero .btn-outline{background:rgba(24,40,36,.35); border-color:rgba(244,239,229,.75)}
+@media (max-width:760px){
+  .hero::after{background:linear-gradient(0deg, rgba(24,40,36,.92) 0%, rgba(24,40,36,.72) 38%, rgba(24,40,36,.18) 70%, rgba(24,40,36,.35) 100%)}
+  .hero p{font-size:15.5px}
+}
+/* instagram link */
+.footer-social{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-en); font-size:13px; color:var(--olive); text-decoration:none; direction:ltr; transition:color .25s ease, transform .25s ease}
+.footer-social svg{transition:transform .3s ease}
+.footer-social:hover,.footer-social:focus-visible{color:var(--copper)}
+.footer-social:hover svg{transform:rotate(-8deg) scale(1.12)}
+.mobilemenu .footer-social{align-self:flex-start; font-size:15px}
+
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* logo: light version is swapped in for dark mode via <picture> */
+.brand picture,footer picture{display:contents}
+
+/* on-site: design vs reality */
+.d2r{margin:6px 0 46px}
+.d2r h2{margin:0 0 8px}
+.d2r-sub{color:var(--grey); font-size:15px; max-width:62ch; margin:0 0 20px}
+.pmore.d2r-pair{grid-template-columns:1fr 1fr; gap:16px; margin:0}
+.ovid video{display:block; width:100%; max-width:380px; aspect-ratio:9/16; background:#182824; border-radius:2px; object-fit:cover}
+.d2r-pair figure{position:relative; margin:0; overflow:hidden; border-radius:2px}
+.d2r-pair img{aspect-ratio:2/1; object-fit:cover}
+.d2r-pair figcaption{position:absolute; top:12px; inset-inline-start:12px; font-family:var(--font-en); font-size:11px; letter-spacing:.22em; color:#F4EFE5; background:rgba(24,40,36,.72); padding:5px 10px; border-radius:2px; pointer-events:none}
+.d2r-pair figure:last-child figcaption{background:var(--copper); color:#1A120B}
+@media (max-width:680px){.pmore.d2r-pair{grid-template-columns:1fr}}</style>
+<style>.faq details{border-top:1px solid rgba(0,0,0,.12); padding:16px 0}.faq summary{cursor:pointer; font-weight:600; font-size:17px}.faq details p{margin:10px 0 0; opacity:.85}
+#view-calculator .pagehero{padding-inline:20px}
+.q-sec{padding-block:26px}
+#qBody,#qOut{scroll-margin-top:72px}
+.view section.q-sec:first-of-type{padding-top:18px}
+.q-note{font-size:14px; color:var(--olive-soft); margin:0 0 16px; max-width:62ch}
+.q-start{display:grid; grid-template-columns:repeat(5,1fr); gap:12px}
+.q-start button{text-align:start; background:transparent; color:var(--olive); border:1px solid var(--grey); border-top:3px solid var(--copper); padding:14px; font-size:13px; line-height:1.6; cursor:pointer; min-width:0}
+.q-start button b{display:block; font-size:17px}
+.q-start button:hover{background:color-mix(in srgb, var(--copper) 12%, transparent)}
+.q-start + .q-note{margin-top:14px; font-weight:600}
+.q-room{border-top:1px solid color-mix(in srgb, var(--grey) 45%, transparent)}
+.q-room:last-child{border-bottom:1px solid color-mix(in srgb, var(--grey) 45%, transparent); margin-bottom:18px}
+.q-head{display:flex; align-items:center; gap:12px}
+.q-tog{flex:1; min-width:0; min-height:56px; display:flex; flex-wrap:wrap; gap:2px 14px; align-items:center; align-content:center; background:none; border:0; padding:8px 0; color:var(--olive); font-size:14px; text-align:start; cursor:pointer}
+.q-tog b{font-size:16px}
+.q-tog::before{content:"+"; width:18px; font-size:20px; line-height:1; text-align:center}
+.q-tog[aria-expanded="true"]::before{content:"−"}
+.q-count{display:flex; align-items:center; flex:none}
+.q-count button{width:44px; height:44px; font-size:20px; line-height:1; background:transparent; color:var(--olive); border:1px solid var(--grey); border-radius:3px; cursor:pointer}
+.q-count output{min-width:34px; text-align:center; font-weight:700; font-variant-numeric:tabular-nums}
+.q-edit{padding:4px 0 18px}
+.q-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px 12px; align-items:end}
+.q-grid label{font-size:13px; font-weight:600; min-width:0}
+.q-grid input,.q-grid select{display:block; width:100%; min-height:46px; margin-top:4px; padding:6px 10px; font:400 16px var(--font-ar); color:var(--olive); background:color-mix(in srgb, var(--ivory) 70%, #fff 30%); border:1px solid var(--grey); border-radius:3px}
+.q-grid ::placeholder{color:var(--grey)}
+.q-checks{display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:12px}
+.q-checks label{display:flex; align-items:center; gap:8px; min-height:44px; font-size:14px}
+.q-checks input{width:22px; height:22px; accent-color:var(--copper)}
+.q-err{margin:0; font-size:14px; font-weight:600; color:#A3341F}
+.q-err:not(:empty){padding-bottom:12px}
+.q-odd summary,.q-group>summary,.q-adv>summary{cursor:pointer; min-height:44px; display:flex; align-items:center; gap:10px}
+.q-odd summary{font-size:14px; text-decoration:underline; text-underline-offset:4px}
+.q-group>summary,.q-adv>summary{font-weight:700; font-size:16px; padding:8px 0; border-top:1px solid color-mix(in srgb, var(--grey) 45%, transparent)}
+.q-group>summary::before,.q-adv>summary::before{content:"+"; width:18px; text-align:center; font-size:20px; line-height:1}
+.q-group[open]>summary::before,.q-adv[open]>summary::before{content:"−"}
+.q-group summary::-webkit-details-marker,.q-adv summary::-webkit-details-marker{display:none}
+.q-group>.q-grid{padding:6px 0 22px}
+.q-big{display:grid; grid-template-columns:repeat(6,1fr); gap:14px 18px; margin:0 0 26px; font-size:13px}
+.q-big b{display:block; font-size:30px; line-height:1.25; font-variant-numeric:tabular-nums}
+.q-item summary{display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:46px; padding:6px 0; cursor:pointer; font-size:15px; border-top:1px dotted color-mix(in srgb, var(--grey) 45%, transparent)}
+.q-item summary b{flex:none; max-width:48%; text-align:end; font-variant-numeric:tabular-nums}
+.q-item small{font-size:12px; color:var(--grey); white-space:nowrap}
+.q-item p{margin:0 0 12px; font-size:13px; color:var(--olive-soft)}
+.q-group[open]{padding-bottom:12px}
+.q-warn{border-inline-start:3px solid var(--copper); padding-inline-start:14px; margin:26px 0 20px; font-size:14px; max-width:70ch}
+.q-act{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:26px}
+.q-act .q-note{margin:0}
+.q-line{background:transparent; border-color:var(--grey); color:var(--olive)}
+.q-adv .q-grid{padding:10px 0 18px}
+.q-start button:focus-visible,.q-tog:focus-visible,.q-count button:focus-visible,.q-grid :focus-visible,.q-checks :focus-visible,#view-calculator summary:focus-visible{outline:2px solid var(--copper); outline-offset:2px}
+.q-print{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q-err{color:#F0988A}:root:not([data-theme="light"]) .q-grid :is(input,select){background:#1E2C28}}
+@media (max-width:860px){.q-start{grid-template-columns:1fr 1fr}.q-big{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.q-grid{grid-template-columns:1fr 1fr}.q-act .btn{width:100%; justify-content:center; min-height:48px}.q-big b{font-size:26px}}
+/* The page has its own WhatsApp button, and on phones the floating one covers the quantities. */
+@media (max-width:760px){body:has(#qBody:not([hidden])) .wa-fab{display:none}}
+@media print{
+  :root,:root:not([data-theme="light"]){--ivory:#fff; --olive:#182824; --olive-soft:#223531; --grey:#68685F; color-scheme:light}
+  header.nav,.mobilemenu,footer,.wa-fab,.pagehero,.q-act,.q-adv,.faq,#view-calculator>section,#qBody>section:not(#qOut){display:none!important}
+  .q-print{display:flex; justify-content:space-between; border-bottom:2px solid var(--copper); padding-bottom:8px; margin-bottom:16px}
+  .q-item summary{min-height:0; padding:3px 0; font-size:12px}.q-item summary b{max-width:none}.q-group>summary{min-height:0; font-size:14px; break-after:avoid}.q-group>summary::before,.q-group[open]>summary::before{content:""; width:0}.page{min-height:0; background:none}.q-sec{padding-block:0}.q-item{break-inside:avoid}.rv{opacity:1!important; transform:none!important}
+}</style>
+</head>
+<body>
+<div class="page" dir="rtl" id="page">
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/#home" data-link>
+      <picture><source srcset="/images/logo-light.png" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="/images/site/603319a82a.png" alt="أثر المدماك"></picture>
+      <span class="brand-word">ATHAR</span>
+    </a>
+    <ul class="navlinks" id="navlinks-desktop">
+      <li><a href="/#home" data-link><span class="ar">الرئيسية</span><span class="en" hidden>Home</span></a></li>
+      <li><a href="/#about" data-link><span class="ar">عن أثر</span><span class="en" hidden>About</span></a></li>
+      <li><a href="/#services" data-link><span class="ar">الخدمات</span><span class="en" hidden>Services</span></a></li>
+      <li><a href="/#projects" data-link><span class="ar">المشاريع</span><span class="en" hidden>Work</span></a></li>
+      <li><a href="/#execution" data-link><span class="ar">التنفيذ</span><span class="en" hidden>On Site</span></a></li>
+      <li><a href="/facades/"><span class="ar">الواجهات</span><span class="en" hidden>Facades</span></a></li>
+      <li><a href="/calculator/"><span class="ar">الحاسبة</span><span class="en" hidden>Calculator</span></a></li>
+      <li><a href="/#contact" data-link><span class="ar">تواصل</span><span class="en" hidden>Contact</span></a></li>
+    </ul>
+    <div class="navright">
+      <button class="langbtn" id="langToggle" type="button">EN</button>
+      <a class="navphone" href="tel:+966580714346">+966 58 071 4346</a>
+      <button class="hamburger" id="menuOpen" type="button" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobilemenu" id="mobileMenu" hidden>
+  <div class="mobilemenu-top">
+    <a class="brand" href="/#home" data-link>
+      <picture><source srcset="/images/logo-light.png" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="/images/site/603319a82a.png" alt="أثر المدماك" style="height:40px"></picture>
+      <span class="brand-word">ATHAR</span>
+    </a>
+    <button class="mobilemenu-close" id="menuClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <ul id="navlinks-mobile">
+    <li><a href="/#home" data-link><span class="ar">الرئيسية</span><span class="en" hidden>Home</span></a></li>
+    <li><a href="/#about" data-link><span class="ar">عن أثر</span><span class="en" hidden>About</span></a></li>
+    <li><a href="/#services" data-link><span class="ar">الخدمات</span><span class="en" hidden>Services</span></a></li>
+    <li><a href="/#projects" data-link><span class="ar">المشاريع</span><span class="en" hidden>Work</span></a></li>
+    <li><a href="/#execution" data-link><span class="ar">التنفيذ</span><span class="en" hidden>On Site</span></a></li>
+      <li><a href="/facades/"><span class="ar">الواجهات</span><span class="en" hidden>Facades</span></a></li>
+      <li><a href="/calculator/"><span class="ar">الحاسبة</span><span class="en" hidden>Calculator</span></a></li>
+    <li><a href="/#contact" data-link><span class="ar">تواصل</span><span class="en" hidden>Contact</span></a></li>
+  </ul>
+  <div class="mobilemenu-foot">
+    <button class="langbtn" id="langToggleMobile" type="button">EN</button>
+    <a class="navphone" href="tel:+966580714346">+966 58 071 4346</a>
+    <a class="footer-social" href="https://www.instagram.com/athar.almudmak/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>@athar.almudmak</span></a>
+  </div>
+</div>
+<main>
+<section class="view" id="view-calculator">
+  <div class="pagehero wrap">
+    <span class="eyebrow">FINISHING MATERIALS CALCULATOR</span>
+    <h1><span class="ar">حاسبة كميات مواد التشطيب</span><span class="en" hidden>Finishing Materials Calculator</span></h1>
+  </div>
+  <section class="q-sec">
+    <div class="wrap">
+      <p class="lead">
+        <span class="ar">أدخل مقاسات الغرف واحصل على قائمة شراء كاملة: أسمنت وبلاط وجبس ودهان وعزل وتأسيس، بالهالك وعدد العبوات. مجانًا وبدون تسجيل.</span>
+        <span class="en" hidden>Enter your room sizes and get a full buying list: cement, tiles, gypsum, paint, waterproofing and first fix, with waste and pack counts. Free, no sign-up.</span>
+      </p>
+      <h2><span class="ar">1. اختر أقرب نموذج لبيتك</span><span class="en" hidden>1. Pick the closest starting point</span></h2>
+      <div class="q-start" id="qStart">
+        <button type="button" data-plan="flat"><b><span class="ar">شقة</span><span class="en" hidden>Apartment</span></b><span class="ar">3 غرف، نحو 140 م²</span><span class="en" hidden>3 rooms, about 140 m²</span></button>
+        <button type="button" data-plan="v300"><b><span class="ar">فيلا 300 م²</span><span class="en" hidden>Villa 300 m²</span></b><span class="ar">دوران، 4 غرف نوم</span><span class="en" hidden>Two floors, 4 bedrooms</span></button>
+        <button type="button" data-plan="v450"><b><span class="ar">فيلا 450 م²</span><span class="en" hidden>Villa 450 m²</span></b><span class="ar">دوران، 5 غرف نوم</span><span class="en" hidden>Two floors, 5 bedrooms</span></button>
+        <button type="button" data-plan="v600"><b><span class="ar">فيلا 600 م²</span><span class="en" hidden>Villa 600 m²</span></b><span class="ar">دوران، صالتان، 5 غرف نوم</span><span class="en" hidden>Two floors, 2 living rooms, 5 bedrooms</span></button>
+        <button type="button" data-plan="empty"><b><span class="ar">أبدأ من الصفر</span><span class="en" hidden>Start empty</span></b><span class="ar">أدخل كل غرفة بنفسي</span><span class="en" hidden>I will add each room</span></button>
+      </div>
+      <p class="q-note" id="qSwap" role="status" hidden></p>
+    </div>
+  </section>
+
+  <div id="qBody" hidden>
+    <section class="q-sec">
+      <div class="wrap">
+        <h2><span class="ar">2. عدّل الغرف</span><span class="en" hidden>2. Adjust the rooms</span></h2>
+        <p class="q-note"><span class="ar">اضغط على الغرفة لتغيير مقاسها وتشطيبها. كل المقاسات بالمتر، والأرقام للغرفة الواحدة.</span><span class="en" hidden>Tap a room to change its size and finishes. All sizes are in metres, for one room.</span></p>
+        <div id="qRooms"></div>
+        <button type="button" class="btn btn-olive" id="qAdd"><span class="ar">أضف غرفة</span><span class="en" hidden>Add a room</span></button>
+      </div>
+    </section>
+    <section class="q-sec">
+      <div class="wrap">
+        <h2><span class="ar">3. البلاط والسطح والدرج</span><span class="en" hidden>3. Tiles, roof and stairs</span></h2>
+        <p class="q-note"><span class="ar">في نماذج الفلل قدّرنا هذه الأرقام من مساحة البناء. غيّرها إذا عندك المخطط، واترك الفارغ إذا البند غير مطلوب.</span><span class="en" hidden>In the villa models these figures are estimated from the built area. Replace them if you have drawings, and leave a field empty if you do not need the item.</span></p>
+        <div id="qExt"></div>
+      </div>
+    </section>
+    <section class="q-sec" id="qOut">
+      <div class="wrap">
+        <div class="q-print"><b>أثر المدماك · ATHAR AL-MUDMAK</b><span dir="ltr">atharbuild.com/calculator · +966 58 071 4346</span></div>
+        <h2><span class="ar">4. قائمة المواد</span><span class="en" hidden>4. Your materials list</span></h2>
+        <div class="q-big" id="qBig"></div>
+        <div id="qList"></div>
+        <p class="q-warn"><span class="ar">الكميات تقديرية للتخطيط، وليست عرض سعر ولا مستندًا تعاقديًا. قد تختلف حسب المخططات والمواصفات وحالة الموقع، فلا تعتمد عليها في الشراء قبل القياس الميداني.</span><span class="en" hidden>Quantities are planning estimates, not a quotation or a contract document. They vary with drawings, specifications and site conditions, so do not buy from them before a site measurement.</span></p>
+        <div class="q-act">
+          <a class="btn btn-copper" id="qWa" data-wa="calculator" href="https://wa.me/966580714346" target="_blank" rel="noopener"><span class="ar">اطلب معاينة وتدقيق الكميات</span><span class="en" hidden>Book a site visit to verify</span></a>
+          <button type="button" class="btn q-line" id="qPrint"><span class="ar">اطبع أو احفظ PDF</span><span class="en" hidden>Print or save PDF</span></button>
+          <button type="button" class="btn q-line" id="qCsv"><span class="ar">نزّل لإكسل</span><span class="en" hidden>Download for Excel</span></button>
+          <span class="q-note" id="qMsg" role="status"></span>
+        </div>
+        <details class="q-adv" id="qAdv"><summary><span class="ar">للمهندسين: عدّل السماكات ومعدلات الاستهلاك</span><span class="en" hidden>For engineers: edit thicknesses and consumption rates</span></summary><div class="q-grid" id="qRates"></div><button type="button" class="btn q-line" id="qReset"><span class="ar">أعد الأرقام الأصلية</span><span class="en" hidden>Restore default rates</span></button></details>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div class="wrap faq">
+      <h2><span class="ar">أسئلة عن الحاسبة</span><span class="en" hidden>About the calculator</span></h2>
+      <details><summary><span class="ar">من أين جاءت معدلات الاستهلاك؟</span><span class="en" hidden>Where do the rates come from?</span></summary><p><span class="ar">من نشرات منتجات مثل سيكا وجوتن وكناوف، ومن مواصفات خلطات المونة المنشورة، ومعها تقديرات هندسية لبنود مثل الأسلاك والمواسير. البنود التقديرية مكتوب جنبها «تقديري».</span><span class="en" hidden>From product data sheets such as Sika, Jotun and Knauf, and published mortar mix standards, plus engineering estimates for items such as wiring and pipes. Estimated items are marked "estimate".</span></p></details>
+      <details><summary><span class="ar">هل الكميات تشمل الهالك؟</span><span class="en" hidden>Is waste included?</span></summary><p><span class="ar">نعم. لكل مادة نسبة هالك تظهر عند فتح تفاصيلها، وتزيد تلقائيًا مع البلاط الكبير والتركيب المائل، ثم يُقرّب الناتج لأقرب عبوة كاملة.</span><span class="en" hidden>Yes. Each material has a waste percentage shown in its details. It rises automatically for large tiles and diagonal layouts, and the result is rounded up to full packs.</span></p></details>
+      <details><summary><span class="ar">ما الذي لا تحسبه الحاسبة؟</span><span class="en" hidden>What is not covered?</span></summary><p><span class="ar">الأسعار وأجور التركيب، ولوحات الكهرباء والكيابل الرئيسية، وسباكة المطبخ والخزانات، والتكييف المركزي، والألمنيوم، وتثبيت الحجر. هذه تحتاج مخططات أو معاينة.</span><span class="en" hidden>Prices and labour, electrical panels and main cables, kitchen and tank plumbing, central air conditioning, aluminium and stone fixing. These need drawings or a site visit.</span></p></details>
+      <details><summary><span class="ar">هل تُحفظ بياناتي؟</span><span class="en" hidden>Is my data stored?</span></summary><p><span class="ar">المقاسات تُحفظ في متصفحك أنت فقط لتكمل لاحقًا، ولا تصلنا إلا إذا أرسلتها بنفسك على واتساب.</span><span class="en" hidden>Sizes are saved only in your own browser so you can continue later. They reach us only if you send them on WhatsApp yourself.</span></p></details>
+    </div>
+  </section>
+</section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <picture><source srcset="/images/logo-light.png" media="(prefers-color-scheme: dark)"><img class="footer-logo" src="/images/site/603319a82a.png" alt="أثر المدماك"></picture>
+    <div class="footer-info"><a class="footer-social" href="https://www.instagram.com/athar.almudmak/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>@athar.almudmak</span></a><span class="footer-meta">ATHAR AL-MUDMAK · RIYADH, KSA · © 2026</span><span class="footer-legal"><span class="ar">س.ت: <bdi>7055178300</bdi> · الرقم الضريبي: <bdi>315017060100003</bdi></span><span class="en" hidden>CR No.: <bdi>7055178300</bdi> · VAT No.: <bdi>315017060100003</bdi></span></span></div>
+  </div>
+</footer>
+<a class="wa-fab" href="https://wa.me/966580714346?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%84%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%81%D9%8A%D9%84%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%AD%D9%8A%20" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.004 4C9.377 4 4 9.373 4 15.996c0 2.112.552 4.168 1.602 5.98L4 28l6.18-1.573a11.95 11.95 0 0 0 5.824 1.482h.005c6.627 0 12.004-5.373 12.004-11.996C28.013 9.29 22.636 4 16.004 4Zm0 21.76h-.004a9.74 9.74 0 0 1-4.967-1.361l-.356-.212-3.667.933.98-3.573-.232-.367a9.77 9.77 0 0 1-1.498-5.184c0-5.403 4.397-9.797 9.8-9.797 2.618 0 5.079 1.02 6.93 2.873a9.73 9.73 0 0 1 2.868 6.93c0 5.403-4.397 9.758-9.854 9.758Zm5.372-7.32c-.294-.148-1.74-.86-2.01-.957-.27-.098-.467-.148-.663.148-.197.295-.76.957-.932 1.154-.172.197-.344.222-.638.074-.294-.148-1.242-.458-2.366-1.46-.874-.78-1.465-1.744-1.637-2.038-.172-.295-.018-.454.13-.601.134-.133.294-.345.442-.517.148-.172.197-.295.295-.492.098-.197.05-.37-.024-.517-.074-.148-.663-1.6-.908-2.19-.24-.573-.484-.496-.663-.505l-.565-.01a1.084 1.084 0 0 0-.787.369c-.27.295-1.033 1.01-1.033 2.463s1.058 2.857 1.205 3.054c.148.197 2.082 3.18 5.045 4.46.705.305 1.255.487 1.684.623.708.225 1.352.193 1.862.117.568-.085 1.74-.711 1.985-1.398.246-.688.246-1.277.172-1.398-.074-.123-.27-.197-.565-.345Z" fill="#fff"/>
+  </svg>
+</a>
+</div>
+<script>
+(function(){
+  var page = document.getElementById('page');
+  var menu = document.getElementById('mobileMenu');
+  document.getElementById('menuOpen').addEventListener('click', function(){ menu.hidden = false; });
+  document.getElementById('menuClose').addEventListener('click', function(){ menu.hidden = true; });
+  var btns = [document.getElementById('langToggle'), document.getElementById('langToggleMobile')];
+  function setLang(lang){
+    var en = lang === 'en';
+    page.dir = en ? 'ltr' : 'rtl';
+    page.querySelectorAll('.ar').forEach(function(el){ el.hidden = en; });
+    page.querySelectorAll('.en').forEach(function(el){ el.hidden = !en; });
+    btns.forEach(function(b){ if (b) b.textContent = en ? 'AR' : 'EN'; });
+    try { localStorage.setItem('athar_lang', lang); } catch(e){}
+  }
+  var saved = 'ar'; try { saved = localStorage.getItem('athar_lang') || 'ar'; } catch(e){}
+  setLang(saved);
+  btns.forEach(function(b){ if (b) b.addEventListener('click', function(){ setLang(page.dir === 'rtl' ? 'en' : 'ar'); }); });
+})();
+</script>
+<script>
+// Finishing material quantity engine. Every rate has a source and a confidence: A data sheet or standard, B published reference, C estimate to confirm with the supplier.
+const ENGINE_V = 2;
+const RATES = [
+  // [المفتاح, الاسم, القيمة, الوحدة, الثقة, المصدر, المجموعة]
+  ['mixIn','خلطة اللياسة الداخلية (1 أسمنت : كام رمل)',4,'رمل','B','IS 10067 جدول 1 (من 3 إلى 6)','لياسة ومباني'],
+  ['thIn','سماكة اللياسة الداخلية',2.5,'سم','B','المرجع 2 سم، ومباني البلوك في الموقع تصل غالبًا إلى 2.5','لياسة ومباني'],
+  ['mixOut','خلطة اللياسة الخارجية (1 : كام رمل)',4,'رمل','B','IS 10067 جدول 1','لياسة ومباني'],
+  ['thOut','سماكة اللياسة الخارجية',2.5,'سم','C','تقدير، يتأكد من استواء الحائط','لياسة ومباني'],
+  ['mortarF','زيادة المونة لملء العراميس',1.12,'×','A','CPWD DAR: ‏0.224 م³ لكل 10 م² بسماكة 20 مم','لياسة ومباني'],
+  ['splC','أسمنت الطرطشة',3,'كجم/م²','C','هندسي: طبقة 5 مم بخلطة 1:2','لياسة ومباني'],
+  ['splS','رمل الطرطشة',.005,'م³/م²','C','هندسي: طبقة 5 مم','لياسة ومباني'],
+  ['blk','بلوك 20×20×40',12.5,'بلوكة/م²','B','مرجع سعودي منشور (12–13)','لياسة ومباني'],
+  ['blkBag','بلوك لكل كيس أسمنت مونة',100,'بلوكة','C','هندسي: عراميس 1 سم وخلطة 1:5. المراجع من 70 إلى 140','لياسة ومباني'],
+  ['scrTh','سماكة السكريد',5,'سم','B','OpenConstructionERP','أرضيات'],
+  ['scrMix','خلطة السكريد (1 : كام رمل)',4,'رمل','B','IS 10067 جدول 1','أرضيات'],
+  ['adhF','لاصق بلاط الأرضيات',6,'كجم/م²','A','Sika: ‏1.5 كجم لكل 1 مم. السماكة تزيد تلقائيًا مع مقاس البلاط','أرضيات'],
+  ['adhW','لاصق بلاط الجدران',4.5,'كجم/م²','A','Sika: ‏1.5 كجم لكل 1 مم. السماكة تزيد تلقائيًا مع مقاس البلاط','أرضيات'],
+  ['adhM','لاصق الرخام',7.5,'كجم/م²','A','Sika: ‏1.5 كجم/م² لكل 1 مم × 5 مم','أرضيات'],
+  ['tt','سماكة البلاطة',10,'مم','C','حسب اختيارك','أرضيات'],
+  ['tj','عرض العرموس',2,'مم','C','حسب اختيارك','أرضيات'],
+  ['spc','مسافة كلبسات التسوية على العرموس',.3,'م','C','هندسي: كلبسة كل 30 سم','أرضيات'],
+  ['wpWet','عزل أسمنتي للحمامات (2 مم)',4,'كجم/م²','A','SikaTop Seal-107: ‏2 كجم/م² لكل 1 مم','عزل'],
+  ['wpUp','ارتفاع العزل على الجدار',0.3,'م','B','المكتب الفني (15–30 سم)','عزل'],
+  ['wpSh','عزل إضافي لجدران الدش لكل حمام',4.5,'م²','C','هندسي: دش 90×90 بثلاثة جدران وارتفاع 2 م، ناقص الوزرة','عزل'],
+  ['wpLap','معامل ركوب لفائف السطح (لكل طبقة)',1.13,'×','B','ركوب 10 سم جانبي و15 سم طرفي على لفة 1×10','عزل'],
+  ['rollN','عدد طبقات لفائف السطح',2,'طبقة','C','الشائع في أسطح الفلل. يتأكد من مواصفة العزل','عزل'],
+  ['rfUp','طلوع اللفائف على الدروة',.3,'م','B','المكتب الفني (25–30 سم)','عزل'],
+  ['xps','ألواح عزل حراري',1.05,'م²/م²','C','هندسي، والسماكة من متطلبات كود الطاقة','عزل'],
+  ['rfScr','سماكة صبة الحماية فوق العزل',5,'سم','C','تقدير، يتأكد من تفصيلة السطح','عزل'],
+  ['wpPrim','برايمر بيتومين',0.3,'لتر/م²','C','تقدير، يتأكد من داتا شيت المورد','عزل'],
+  ['fur','بروفايل أوميغا للسقف (كل 40 سم)',2.5,'م/م²','A','Knauf KC B001: محاور 400 مم','جبس'],
+  ['main','بروفايل رئيسي للسقف (كل 1 م)',1,'م/م²','C','هندسي، المسافة تتأكد من جدول الأحمال','جبس'],
+  ['hang','علّاقات السقف',1.25,'حبة/م²','C','هندسي، كل 80 سم على الرئيسي','جبس'],
+  ['stud','قوائم القواطع (كل 60 سم)',2,'م/م²','C','هندسي 1.67 + الأطراف والفتحات','جبس'],
+  ['scrC','مسامير الجبس لكل وجه',14,'حبة/م²','C','هندسي من مسافات Knauf (300 مم و100 مم على الأطراف)','جبس'],
+  ['tape','شريط فواصل لكل وجه',1.25,'م/م²','B','هندسي من لوح 1.2×2.4','جبس'],
+  ['comp','معجون فواصل لكل وجه',0.5,'كجم/م²','C','تقدير، يتأكد من المورد','جبس'],
+  ['coveW','عرض ألواح بيت النور المفرود',.6,'م','C','تقدير، يتأكد من تفصيلة الجبس','جبس'],
+  ['putty','معجون جدران لكل وجه',0.36,'كجم/م²','A','Jotun Stucco: ‏2.8 م²/كجم نظري. يزيد على اللياسة الخشنة','دهانات'],
+  ['puttyN','عدد أوجه المعجون',3,'وجه','B','Jotun: وجهان تنعيم، واللياسة الجديدة تحتاج وجهًا إضافيًا','دهانات'],
+  ['prim','فرد البرايمر',8.5,'م²/لتر','A','Jotun PVA Primer ‏(6.4–10.7)','دهانات'],
+  ['pnt','فرد الدهان الداخلي',9,'م²/لتر','A','Jotun Wonderwall ‏(9–15)، أخذنا الأقل لأن اللياسة الجديدة تمتص أكثر','دهانات'],
+  ['pntN','عدد أوجه الدهان',2,'وجه','A','Jotun ‏(2–3)','دهانات'],
+  ['pntO','فرد الدهان الخارجي',8,'م²/لتر','B','Miqatona (8–10)','دهانات'],
+  ['wire','سلك مفرد لكل نقطة كهرباء',36,'م','C','هندسي: مسار 12 م × 3 أسلاك. المسارات الفعلية من المخطط','كهرباء وسباكة وتكييف'],
+  ['ppr','مواسير تغذية لكل حمام',30,'م','C','تقدير (20–35 م): بارد وساخن وراجع','كهرباء وسباكة وتكييف'],
+  ['pvc','مواسير صرف لكل حمام',15,'م','C','تقدير (8–20 م) شامل التهوية','كهرباء وسباكة وتكييف'],
+  ['acCu','مسار نحاس لكل وحدة سبليت',10,'م','C','تقدير (5–15 م)، المسار الفعلي أدق','كهرباء وسباكة وتكييف'],
+  ['acDr','صرف لكل وحدة سبليت',8,'م','C','تقدير (5–10 م)','كهرباء وسباكة وتكييف'],
+  ['stT','مساحة رخام الدرجة لكل متر عرض',.5,'م²','C','هندسي: نائمة 30 + قائمة 17 + بروز 3 سم','رخام'],
+  ['thr','رخام عتبة الباب',.2,'م²/باب','C','هندسي: 0.9 × 0.2 م وزيادة بسيطة','رخام'],
+  ['silW','عرض جلسة الشباك',.25,'م','C','تقدير، حسب سماكة الجدار','رخام'],
+  ['dw','عرض الباب',.9,'م','C','حسب اختيارك','فتحات'],
+  ['dh','ارتفاع الباب',2.1,'م','C','حسب اختيارك','فتحات'],
+  ['wCem','هالك أسمنت ورمل',5,'%','B','ممارسة شائعة','هالك'],
+  ['wBlk','هالك بلوك',5,'%','B','مرجع سعودي منشور','هالك'],
+  ['wTile','هالك بلاط',10,'%','B','ممارسة شائعة (7–10). يزيد تلقائيًا مع المقاس الكبير والتركيب المائل','هالك'],
+  ['wMar','هالك رخام',12,'%','B','مرجع سعودي منشور (10–15)','هالك'],
+  ['wGyp','هالك جبس بورد',10,'%','B','ممارسة شائعة (7–10)','هالك'],
+  ['wPnt','هالك دهانات',10,'%','B','ممارسة شائعة','هالك'],
+  ['wStone','هالك حجر واجهات',10,'%','B','ممارسة شائعة (8–12)','هالك'],
+  ['wPaper','هالك ورق جدران',15,'%','B','ممارسة شائعة (10–15)','هالك'],
+  ['wGen','هالك باقي المواد',5,'%','C','تقدير','هالك'],
+  ['wElec','هالك سلك ومواسير',12,'%','B','مرجع سعودي منشور (10–15)','هالك'],
+];
+const MORTAR = {3:[424,.90],4:[339.5,.96],5:[280,.99],6:[232.5,.99]}; // IS 10067: كجم أسمنت (كيس 50) و م³ رمل لكل م³ مونة
+const TILES = ['30x60','60x60','80x80','60x120','120x120'];
+const PATTERNS = {straight:0, diagonal:5, herringbone:10}; // extra waste, percentage points
+// Accepts Arabic digits and decimal marks, which Arabic phone keyboards type.
+const toNum = v => typeof v==='number' ? v : parseFloat(String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.'));
+const n0 = v => { const x = toNum(v); return Number.isFinite(x) && x > 0 ? x : 0; };
+function rateMap(p) {
+  const o=p.rates||{}, x=p.ext||{}, set=k=>o[k]!==undefined && o[k]!=='' && Number.isFinite(toNum(o[k])) && toNum(o[k])>=0;
+  const R=Object.fromEntries(RATES.map(r=>[r[0], set(r[0]) ? toNum(o[r[0]]) : r[2]]));
+  const size=(v,d)=>(TILES.includes(v)?v:d).split('x').map(Number);
+  [R.tl,R.tw]=set('tl')&&set('tw') ? [toNum(o.tl),toNum(o.tw)] : size(x.tileF,'60x60');
+  [R.wl,R.ww]=x.tileW ? size(x.tileW,'60x60') : [R.tl,R.tw];
+  // Bigger tiles need a deeper bed and waste more in cuts. A value typed by the user always wins.
+  const big=(a,b)=>Math.max(a,b)>60, small=(a,b)=>Math.max(a,b)<=30;
+  if (!set('adhF')) R.adhF = big(R.tl,R.tw)?7.5:small(R.tl,R.tw)?4.5:6;
+  if (!set('adhW')) R.adhW = big(R.wl,R.ww)?6:small(R.wl,R.ww)?3.5:4.5;
+  const w=R.wTile, extra=(a,b)=>set('wTile')?0:big(a,b)?3:0;
+  R.wTileF = w + extra(R.tl,R.tw) + (PATTERNS[x.pat]||0);
+  R.wTileW = w + extra(R.wl,R.ww);
+  for (const k of ['blkBag','prim','pnt','pntO','spc']) if (!(R[k]>0)) R[k]=RATES.find(r=>r[0]===k)[2]; // divisors
+  return R;
+}
+
+const STAGES = ['لياسة ومباني','كهرباء وسباكة وتكييف','عزل','أرضيات وجدران','جبس','دهانات','واجهات وأبواب'];
+
+function works(p) {
+  const w = {plIn:0,plOut:0,block:0,screed:0,fTile:0,wTile:0,marble:0,wood:0,paper:0,skirt:0,wet:0,wetP:0,gypG:0,bead:0,mesh:0,roof:0,gypC:0,gypCP:0,gypP:0,trk:0,paintW:0,paintC:0,paintO:0,stone:0,doors:0,elec:0,baths:0,sil:0,roofUp:0,roofIns:0,roofTile:0,stair:0,sill:0,thr:0,cove:0,ac:0,fill:0};
+  const rows = [], R = rateMap(p);
+  for (const r of p.rooms) {
+    const l=n0(r.l), b=n0(r.w), h=n0(r.h), n=n0(r.n)||1, d=n0(r.doors), win=n0(r.win);
+    // Irregular rooms: measured floor area and perimeter replace length x width.
+    const fl=n0(r.fa)||l*b, per=n0(r.fp)||2*(l+b), gross=per*h, open=d*R.dw*Math.min(R.dh,h||R.dh)+win, net=Math.max(0,gross-open), pd=Math.max(0,per-d*R.dw);
+    // Tile up to a height, paint above it. Windows are taken from the painted part first.
+    const th=Math.min(n0(r.th)||h,h), tiled=r.wall!=='tile'?0:th>=h?net:Math.min(net,Math.max(0,per*th-d*R.dw*Math.min(R.dh,th)));
+    rows.push({name:r.name,n,floor:fl,per,gross,open,net});
+    const add=(k,v)=>w[k]+=v*n;
+    if (r.plaster) add('plIn', net + (r.ceil==='paint'?fl:0));
+    if (r.screed) add('screed', fl);
+    if (r.wet) { add('wet', fl+per*R.wpUp+R.wpSh); add('wetP', per); add('sil', per+4*h); add('baths',1); }
+    if (r.floor==='tile') add('fTile',fl);
+    if (r.floor==='marble') add('marble',fl);
+    if (r.floor==='wood') add('wood',fl);
+    if (r.floor!=='none' && r.wall!=='tile') add('skirt',pd);
+    if (r.wall==='tile') { add('wTile',tiled); add('paintW',net-tiled); }
+    if (r.wall==='paint') add('paintW',net);
+    if (r.wall==='paper') add('paper',net);
+    if (r.ceil==='gyp') { add('gypC',fl); if(r.wet) add('gypG',fl); add('gypCP',per); add('paintC',fl); }
+    if (r.ceil==='paint') add('paintC',fl);
+    add('elec', n0(r.elec));
+  }
+  const x=p.ext||{}, gp=n0(x.gyp), gh=n0(x.gypH)||3;
+  w.gypP=gp; w.trk=gp?2*gp/gh:0; w.plIn=Math.max(0,w.plIn-2*gp);
+  for (const k of ['block','plOut','paintO','stone','roof','roofIns','roofTile','doors','bead','mesh','cove','ac']) w[k]=n0(x[k]);
+  w.roofUp = w.roof ? (n0(x.roofP)||4*Math.sqrt(w.roof))*R.rfUp : 0;   // square roof when the parapet length is not given
+  w.stair = n0(x.steps)*(n0(x.stepW)||1.2)*R.stT;
+  w.sill = n0(x.sill)*R.silW; w.thr = w.doors*R.thr;
+  w.fill = (w.fTile+w.marble)*n0(x.fill)/100;
+  w.paintC += w.cove*R.coveW;
+  return {w,rows,R};
+}
+
+function materials(p) {
+  const {w,R,rows}=works(p), out=[];
+  const M=(k,trade,name,unit,net,waste,pack,packName,how)=>{ if(net>1e-9) out.push({k,trade,name,unit,net,waste,gross:net*(1+waste/100),pack,packName,buy:Math.ceil(net*(1+waste/100)/pack-1e-6),how}); };
+  const mor=(a,cm,mix,f)=>{const v=a*cm/100*f,c=MORTAR[mix]||MORTAR[4];return[v*c[0],v*c[1]]};
+  const a=mor(w.plIn,R.thIn,R.mixIn,R.mortarF), b=mor(w.plOut,R.thOut,R.mixOut,R.mortarF), s=mor(w.screed,R.scrTh,R.scrMix,1);
+  const nb=w.block*R.blk, bk=nb/R.blkBag, T='لياسة ومباني', F='أرضيات وجدران';
+  const sa=w.plIn+w.plOut;
+  M('cemSpl',T,'أسمنت طرطشة','كجم',sa*R.splC,R.wCem,50,'كيس (50 كجم)','مساحة اللياسة × 3 كجم');
+  M('sandSpl',T,'رمل خشن للطرطشة','م³',sa*R.splS,R.wCem,1,'م³','مساحة اللياسة × 5 مم');
+  M('bead',T,'زوايا لياسة','م',w.bead,R.wGen,3,'عود 3 م','الطول المدخل');
+  M('mesh',T,'شبك لياسة','م',w.mesh,R.wGen,1,'م','الطول المدخل');
+  M('block',T,'بلوك 20×20×40','بلوكة',nb,R.wBlk,1,'بلوكة','مساحة القواطع × بلوك لكل م²');
+  M('cemPl',T,'أسمنت لياسة','كجم',a[0]+b[0],R.wCem,50,'كيس (50 كجم)','مساحة × سماكة × 1.12 × كجم أسمنت لكل م³');
+  M('sandPl',T,'رمل لياسة','م³',a[1]+b[1],R.wCem,1,'م³','نفس حجم المونة × رمل لكل م³');
+  M('cemBk',T,'أسمنت مونة البلوك','كجم',bk*50,R.wCem,50,'كيس (50 كجم)','عدد البلوك ÷ بلوك لكل كيس');
+  M('sandBk',T,'رمل مونة البلوك','م³',bk*.99/5.6,R.wCem,1,'م³','خلطة 1:5');
+  M('fill',F,'رمل دفان تحت الأرضيات','م³',w.fill,R.wCem,1,'م³','مساحة البلاط والرخام × سماكة الدفان');
+  M('cemSc',F,'أسمنت سكريد','كجم',s[0],R.wCem,50,'كيس (50 كجم)','مساحة × سماكة × كجم لكل م³');
+  M('sandSc',F,'رمل سكريد','م³',s[1],R.wCem,1,'م³','مساحة × سماكة × رمل لكل م³');
+  const gr=(a,b)=>(a+b)*10/(a*b*100)*R.tt*R.tj*1.6, clip=(a,b)=>(a+b)*100/(a*b)/R.spc;
+  M('tileF',F,`بلاط أرضيات ${R.tl}×${R.tw}`,'م²',w.fTile,R.wTileF,R.tl*R.tw/1e4,'بلاطة','مساحة الأرضية');
+  M('tileW',F,`بلاط جدران ${R.wl}×${R.ww}`,'م²',w.wTile,R.wTileW,R.wl*R.ww/1e4,'بلاطة','صافي الجدران بعد الفتحات');
+  M('marble',F,'رخام أرضيات','م²',w.marble,R.wMar,1,'م²','مساحة الأرضية');
+  M('adh',F,'لاصق بلاط ورخام','كجم',w.fTile*R.adhF+w.wTile*R.adhW+w.marble*R.adhM,R.wGen,20,'كيس (20 كجم)','مساحة × 1.5 كجم لكل مم سماكة. السماكة حسب مقاس البلاط');
+  M('grout',F,'ترويبة العراميس (روبة)','كجم',w.fTile*gr(R.tl,R.tw)+w.wTile*gr(R.wl,R.ww),R.wGen,5,'كيس (5 كجم)','معادلة Mapei: (أ+ب)÷(أ×ب)×السماكة×العرموس×1.6');
+  M('clip',F,'كلبسات تسوية البلاط','حبة',w.fTile*clip(R.tl,R.tw)+w.wTile*clip(R.wl,R.ww),R.wGen,100,'كيس 100','طول العراميس ÷ 0.3 م');
+  M('sil',F,'سيليكون زوايا الحمامات','أنبوبة',w.sil/10,R.wGen,1,'أنبوبة','محيط الحمام + 4 زوايا رأسية، أنبوبة لكل 10 م');
+  M('stair',F,'رخام درج','م²',w.stair,R.wMar,1,'م²','عدد الدرجات × العرض × (نائمة + قائمة)');
+  M('sill',F,'رخام عتبات وجلسات شبابيك','م²',w.thr+w.sill,R.wMar,1,'م²','الأبواب × 0.2 م² + طول الشبابيك × 0.25 م');
+  M('wood',F,'باركيه أو SPC','م²',w.wood,R.wTile,1,'م²','مساحة الأرضية');
+  M('under',F,'فوم تحت الباركيه','م²',w.wood,R.wGen,1,'م²','مساحة الأرضية');
+  M('skirt',F,'وزرات','م',w.skirt,R.wTile,1,'م','المحيط ناقص الأبواب');
+  M('paper',F,'ورق جدران','م²',w.paper,R.wPaper,5.3,'رول 0.53×10','صافي الجدران');
+  M('wet','عزل','عزل أسمنتي للحمامات','كجم',w.wet*R.wpWet,R.wGen,25,'عبوة (25 كجم)','(الأرضية + المحيط × ارتفاع العزل + جدران الدش) × 4 كجم');
+  M('wetT','عزل','شريط زوايا العزل','م',w.wetP,R.wGen,1,'م','محيط الحمامات');
+  M('roll','عزل','لفائف بيتومين للسطح','م²',(w.roof+w.roofUp)*R.wpLap*R.rollN,R.wGen,10,'لفة 10 م²','(السطح + طلوع الدروة) × الركوب × عدد الطبقات');
+  M('bprim','عزل','برايمر بيتومين','لتر',(w.roof+w.roofUp)*R.wpPrim,R.wGen,18,'سطل (18 لتر)','(السطح + طلوع الدروة) × المعدل');
+  M('xps','عزل','ألواح عزل حراري للسطح (XPS)','م²',w.roofIns*R.xps,R.wGen,.75,'لوح 0.6×1.25','مساحة العزل × 1.05');
+  const rs=mor(w.roofTile,R.rfScr,R.scrMix,1);
+  M('cemRf','عزل','أسمنت صبة السطح','كجم',rs[0],R.wCem,50,'كيس (50 كجم)','مساحة بلاط السطح × السماكة × كجم لكل م³');
+  M('sandRf','عزل','رمل صبة السطح','م³',rs[1],R.wCem,1,'م³','مساحة بلاط السطح × السماكة');
+  M('tileR','عزل','بلاط سطح','م²',w.roofTile,R.wTile,1,'م²','مساحة بلاط السطح');
+  M('gypC','جبس','ألواح جبس عادية للسقف','م²',w.gypC-w.gypG,R.wGyp,2.88,'لوح 1.2×2.4','سقف الغرف من غير الحمامات');
+  M('gypG','جبس','ألواح خضراء مقاومة للرطوبة','م²',w.gypG,R.wGyp,2.88,'لوح 1.2×2.4','سقف الحمامات');
+  M('fur','جبس','بروفايل أوميغا','م',w.gypC*R.fur,R.wGen,3,'عود 3 م','مساحة السقف × 2.5');
+  M('main','جبس','بروفايل رئيسي','م',w.gypC*R.main,R.wGen,3,'عود 3 م','مساحة السقف × 1');
+  M('angle','جبس','زاوية محيط السقف','م',w.gypCP,R.wGen,3,'عود 3 م','محيط الغرف');
+  M('hang','جبس','علّاقات السقف','حبة',w.gypC*R.hang,R.wGen,1,'حبة','مساحة السقف × 1.25');
+  M('gypP','جبس','ألواح جبس للقواطع (وجهين)','م²',2*w.gypP,R.wGyp,2.88,'لوح 1.2×2.4','مساحة القواطع × 2');
+  M('stud','جبس','قوائم القواطع','م',w.gypP*R.stud,R.wGen,3,'عود 3 م','مساحة القواطع × 2');
+  M('trk','جبس','مجرى علوي وسفلي','م',w.trk,R.wGen,3,'عود 3 م','2 × المساحة ÷ الارتفاع');
+  M('wool','جبس','صوف صخري','م²',w.gypP,R.wGen,1,'م²','مساحة القواطع');
+  M('cove','جبس','ألواح جبس لبيت النور','م²',w.cove*R.coveW,R.wGyp,2.88,'لوح 1.2×2.4','الطول × العرض المفرود');
+  M('led','جبس','شريط إضاءة LED','م',w.cove,R.wGen,5,'رول 5 م','طول بيت النور');
+  const gf=w.gypC+2*w.gypP+w.cove*R.coveW;
+  M('screw','جبس','مسامير جبس','حبة',gf*R.scrC,R.wGen,1000,'علبة 1000','مساحة الألواح × 14');
+  M('tape','جبس','شريط فواصل','م',gf*R.tape,R.wGen,75,'رول 75 م','مساحة الألواح × 1.25');
+  M('comp','جبس','معجون فواصل','كجم',gf*R.comp,R.wGen,25,'كيس (25 كجم)','مساحة الألواح × 0.5');
+  const pi=w.paintW+w.paintC;
+  M('putty','دهانات','معجون جدران وأسقف','كجم',pi*R.putty*R.puttyN,R.wPnt,25,'سطل (25 كجم)','المساحة × المعدل × الأوجه');
+  M('prim','دهانات','برايمر داخلي','لتر',pi/R.prim,R.wPnt,18,'سطل (18 لتر)','المساحة ÷ الفرد');
+  M('pntW','دهانات','دهان جدران','لتر',w.paintW/R.pnt*R.pntN,R.wPnt,18,'سطل (18 لتر)','المساحة ÷ الفرد × الأوجه');
+  M('pntC','دهانات','دهان أسقف','لتر',w.paintC/R.pnt*R.pntN,R.wPnt,18,'سطل (18 لتر)','المساحة ÷ الفرد × الأوجه');
+  M('primO','دهانات','برايمر خارجي','لتر',w.paintO/R.prim,R.wPnt,18,'سطل (18 لتر)','المساحة ÷ الفرد');
+  M('pntO','دهانات','دهان خارجي','لتر',w.paintO/R.pntO*R.pntN,R.wPnt,18,'سطل (18 لتر)','المساحة ÷ الفرد × الأوجه');
+  M('stone','واجهات وأبواب','حجر واجهات','م²',w.stone,R.wStone,1,'م²','المساحة الصافية. التثبيت من الشوب دروينج');
+  M('doors','واجهات وأبواب','أبواب','باب',w.doors,0,1,'باب','العدد');
+  const E='كهرباء وسباكة وتكييف';
+  M('wire',E,'سلك كهرباء مفرد','م',w.elec*R.wire,R.wElec,91,'لفة 91 م','النقاط × متر سلك لكل نقطة');
+  M('ebox',E,'علب كهرباء','حبة',w.elec,R.wGen,1,'حبة','عدد النقاط');
+  M('ppr',E,'مواسير تغذية','م',w.baths*R.ppr,R.wElec,4,'ماسورة 4 م','الحمامات × 30 م');
+  M('pvc',E,'مواسير صرف','م',w.baths*R.pvc,R.wElec,4,'ماسورة 4 م','الحمامات × 15 م');
+  M('sani',E,'طقم صحي (كرسي، مغسلة، خلاط، شطاف، سيفون)','طقم',w.baths,0,1,'طقم','عدد الحمامات');
+  M('acCu',E,'مسار نحاس للسبليت (خطين معزولين)','م',w.ac*R.acCu,R.wGen,15,'لفة 15 م','الوحدات × 10 م');
+  M('acDr',E,'صرف مكيفات','م',w.ac*R.acDr,R.wElec,4,'ماسورة 4 م','الوحدات × 8 م');
+  out.sort((a,b)=>STAGES.indexOf(a.trade)-STAGES.indexOf(b.trade));   // buying order on site
+  return {w,rows,R,items:out};
+}
+
+
+const SAMPLE = {name:'مثال: شقة 3 غرف', rates:{}, ext:{block:40,gyp:12,gypH:3,plOut:0,paintO:0,stone:0,roof:0,doors:7,bead:60,mesh:80}, rooms:[
+  {id:'a',name:'مجلس',l:6,w:4.5,h:3,n:1,doors:1,win:4,floor:'tile',wall:'paint',ceil:'gyp',plaster:true,screed:true,wet:false,elec:12},
+  {id:'b',name:'صالة',l:7,w:5,h:3,n:1,doors:3,win:3,floor:'tile',wall:'paint',ceil:'gyp',plaster:true,screed:true,wet:false,elec:14},
+  {id:'c',name:'غرفة نوم',l:4.5,w:4,h:3,n:2,doors:1,win:2.4,floor:'tile',wall:'paint',ceil:'gyp',plaster:true,screed:true,wet:false,elec:8},
+  {id:'d',name:'مطبخ',l:4,w:3.5,h:3,n:1,doors:1,win:1.5,floor:'tile',wall:'tile',ceil:'gyp',plaster:true,screed:true,wet:false,elec:12},
+  {id:'e',name:'حمام',l:2.4,w:1.8,h:3,n:2,doors:1,win:.4,floor:'tile',wall:'tile',ceil:'gyp',plaster:true,screed:true,wet:true,elec:4}]};
+
+// Starting points only: typical room programmes, about 80% net to built area. The user edits them.
+const room=(name,l,w,n,o={})=>({name,l,w,h:3.2,n,doors:1,win:2.5,floor:'tile',wall:'paint',ceil:'gyp',plaster:true,screed:true,wet:false,elec:10,...o});
+const BATH={wall:'tile',wet:true,win:.4,elec:4}, KIT={wall:'tile',win:1.5,elec:14}, HALL={win:0,doors:4,elec:6};
+const PLANS={
+  flat:{area:140,rooms:SAMPLE.rooms},
+  v300:{area:300,rooms:[room('مجلس',6,4.5,1,{win:4,elec:12}),room('مقلط',4.5,4,1),room('صالة',6,5,1,{doors:3,win:4,elec:14}),room('مطبخ',4.5,4,1,KIT),room('غرفة رئيسية',5,4.5,1,{doors:2,win:3}),room('غرف نوم',4.5,4,3),room('حمامات',2.4,1.8,4,BATH),room('مغاسل ضيوف',2,1.5,1,BATH),room('غرفة عاملة',3,2.5,1,{win:1,elec:5}),room('ممرات',8,2,2,HALL),room('غسيل',2.5,2,1,{wall:'tile',win:.5,elec:4})]},
+  v450:{area:450,rooms:[room('مجلس رجال',7,5,1,{win:5,elec:14}),room('مجلس نساء',5.5,4.5,1,{win:4,elec:12}),room('مقلط',5,4.5,1),room('صالة',8,5.5,1,{doors:3,win:6,elec:16}),room('مطبخ',5,4.5,1,KIT),room('مطبخ تحضيري',3,2.5,1,{...KIT,elec:8}),room('غرفة رئيسية',6,5,1,{doors:2,win:4,elec:12}),room('غرفة ملابس',3,2.5,1,{win:0,elec:4}),room('غرف نوم',5,4.5,4),room('حمامات',2.6,2,5,BATH),room('مغاسل ضيوف',2,1.5,2,BATH),room('غرفة عاملة',3,3,1,{win:1,elec:5}),room('ممرات',9,2,2,HALL),room('غسيل',3,2,1,{wall:'tile',win:.5,elec:4})]},
+  v600:{area:600,rooms:[room('مجلس رجال',8,6,1,{win:6,elec:16}),room('مجلس نساء',6,5,1,{win:4,elec:12}),room('مقلط',6,5,1,{elec:12}),room('صالة',9,6,1,{doors:4,win:8,elec:18}),room('صالة علوية',6,5,1,{doors:3,win:4,elec:12}),room('مطبخ',6,5,1,KIT),room('مطبخ تحضيري',4,3,1,{...KIT,elec:8}),room('غرفة رئيسية',7,5.5,1,{doors:2,win:5,elec:14}),room('غرفة ملابس',4,3,1,{win:0,elec:5}),room('غرف نوم',5.5,4.5,4),room('حمامات',2.8,2.2,6,BATH),room('مغاسل ضيوف',2,1.6,2,BATH),room('غرفة عاملة',3.5,3,1,{win:1,elec:5}),room('ممرات',10,2.2,2,HALL),room('غسيل',3.5,2.5,1,{wall:'tile',win:.5,elec:4})]}
+};
+function plan(key) {
+  const t=PLANS[key], A=t.area, villa=key!=='flat', rooms=JSON.parse(JSON.stringify(t.rooms));
+  const count=f=>rooms.filter(f).reduce((s,r)=>s+r.n,0), foot=A/2;
+  // Villa: two equal floors, square footprint, 7.5 m high facade with 20% openings.
+  const face=Math.round(4*Math.sqrt(foot)*7.5*.8), wt=rooms.reduce((s,r)=>s+r.n*(r.win||0)/1.4,0);
+  return {name:'',rates:{},rooms,ext:villa?{block:Math.round(A*1.2),plOut:face,paintO:face,roof:foot,roofIns:foot,roofTile:foot,doors:count(()=>true),steps:22,stepW:1.2,sill:Math.round(wt),ac:count(r=>!r.wet&&r.wall!=='tile'&&r.win>0)}
+    :{block:40,doors:count(()=>true),sill:Math.round(wt),ac:4}};
+}
+
+// UI for /calculator/. The engine (tools/calculator-engine.js) is placed above it by tools/genpages.py.
+{
+const $ = id => document.getElementById(id), page = $('page'), KEY = 'athar_calc_v1';
+const en = () => page.dir === 'ltr', L = (a, e) => en() ? e : a;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = (v, d = 1) => Number(v).toLocaleString('en-US', {maximumFractionDigits: d});
+const track = (name, data) => window.gtag && gtag('event', name, data);
+
+const STAGE_EN = {'لياسة ومباني':'Blockwork and plaster','كهرباء وسباكة وتكييف':'Electrical, plumbing and AC first fix','عزل':'Waterproofing and insulation','أرضيات وجدران':'Floors and walls','جبس':'Gypsum','دهانات':'Paint','واجهات وأبواب':'Facade and doors'};
+const UNIT_EN = {'كجم':'kg','م³':'m³','م²':'m²','م':'m','لتر':'L','حبة':'pcs','بلوكة':'blocks','باب':'doors','طقم':'sets','أنبوبة':'tubes','بلاطة':'tiles','كيس 100':'bags of 100','كيس (50 كجم)':'bags (50 kg)','كيس (20 كجم)':'bags (20 kg)','كيس (25 كجم)':'bags (25 kg)','كيس (5 كجم)':'bags (5 kg)','عبوة (25 كجم)':'packs (25 kg)','سطل (18 لتر)':'pails (18 L)','سطل (25 كجم)':'pails (25 kg)','عود 3 م':'lengths of 3 m','ماسورة 4 م':'pipes of 4 m','لفة 91 م':'rolls of 91 m','لفة 15 م':'rolls of 15 m','لفة 10 م²':'rolls of 10 m²','رول 0.53×10':'rolls 0.53×10','رول 75 م':'rolls of 75 m','رول 5 م':'rolls of 5 m','علبة 1000':'boxes of 1000','لوح 1.2×2.4':'boards 1.2×2.4','لوح 0.6×1.25':'boards 0.6×1.25','سم':'cm','مم':'mm','وجه':'coats','طبقة':'layers','م²/لتر':'m²/L','كجم/م²':'kg/m²','م²/باب':'m²/door'};
+const ITEM_EN = {
+  cemSpl:['Splash coat cement','plastered area × 3 kg'], sandSpl:['Splash coat coarse sand','plastered area × 5 mm'], bead:['Plaster corner beads','length entered'], mesh:['Plaster mesh','length entered'],
+  block:['Blocks 20×20×40','wall area × blocks per m²'], cemPl:['Plaster cement','area × thickness × 1.12 × kg cement per m³'], sandPl:['Plaster sand','same mortar volume × sand per m³'], cemBk:['Block mortar cement','blocks ÷ blocks per bag'], sandBk:['Block mortar sand','1:5 mix'],
+  wire:['Single-core electrical wire','points × metres per point'], ebox:['Electrical boxes','number of points'], ppr:['Water supply pipes','bathrooms × 30 m'], pvc:['Drainage pipes','bathrooms × 15 m'], sani:['Sanitary set (WC, basin, mixer, spray, drain)','number of bathrooms'], acCu:['Split AC copper line set (two insulated pipes)','units × 10 m'], acDr:['AC drain pipe','units × 8 m'],
+  wet:['Bathroom cement waterproofing','(floor + perimeter × upstand + shower walls) × 4 kg'], wetT:['Waterproofing corner tape','bathroom perimeter'], roll:['Roof bitumen membrane','(roof + parapet upstand) × laps × layers'], bprim:['Bitumen primer','(roof + parapet upstand) × rate'], xps:['Roof thermal insulation boards (XPS)','insulated area × 1.05'], cemRf:['Roof screed cement','roof tile area × thickness × kg per m³'], sandRf:['Roof screed sand','roof tile area × thickness'], tileR:['Roof tiles','roof tile area'],
+  fill:['Sand fill under floors','tile and marble area × fill depth'], cemSc:['Floor screed cement','area × thickness × kg per m³'], sandSc:['Floor screed sand','area × thickness × sand per m³'], tileF:[R => `Floor tiles ${R.tl}×${R.tw} cm`,'floor area'], tileW:[R => `Wall tiles ${R.wl}×${R.ww} cm`,'net wall area after openings'], marble:['Marble flooring','floor area'], adh:['Tile and marble adhesive','area × 1.5 kg per mm of bed. Bed depth follows tile size'], grout:['Tile grout','(A+B)÷(A×B) × thickness × joint × 1.6'], clip:['Tile levelling clips','joint length ÷ 0.3 m'], sil:['Bathroom corner silicone','perimeter + 4 vertical corners, one tube per 10 m'], stair:['Stair marble','steps × width × (tread + riser)'], sill:['Marble thresholds and window sills','doors × 0.2 m² + window length × 0.25 m'], wood:['Parquet or SPC','floor area'], under:['Underlay foam','floor area'], skirt:['Skirting','perimeter less doors'], paper:['Wallpaper','net wall area'],
+  gypC:['Standard gypsum ceiling boards','ceilings except bathrooms'], gypG:['Moisture-resistant green boards','bathroom ceilings'], fur:['Ceiling furring channel','ceiling area × 2.5'], main:['Ceiling main channel','ceiling area × 1'], angle:['Ceiling wall angle','room perimeter'], hang:['Ceiling hangers','ceiling area × 1.25'], gypP:['Partition gypsum boards (both faces)','partition area × 2'], stud:['Partition studs','partition area × 2'], trk:['Top and bottom track','2 × area ÷ height'], wool:['Rock wool','partition area'], cove:['Light cove gypsum boards','length × developed width'], led:['LED strip','cove length'], screw:['Drywall screws','board area × 14'], tape:['Joint tape','board area × 1.25'], comp:['Joint compound','board area × 0.5'],
+  putty:['Wall and ceiling putty','area × rate × coats'], prim:['Interior primer','area ÷ coverage'], pntW:['Wall paint','area ÷ coverage × coats'], pntC:['Ceiling paint','area ÷ coverage × coats'], primO:['Exterior primer','area ÷ coverage'], pntO:['Exterior paint','area ÷ coverage × coats'], stone:['Facade stone','net area. Fixings come from shop drawings'], doors:['Doors','count']};
+const ROOM_EN = {'مجلس':'Majlis','مجلس رجال':'Men\'s majlis','مجلس نساء':'Women\'s majlis','مقلط':'Dining','صالة':'Living room','صالة علوية':'Upper living room','مطبخ':'Kitchen','مطبخ تحضيري':'Prep kitchen','غرفة رئيسية':'Master bedroom','غرفة ملابس':'Dressing room','غرفة نوم':'Bedroom','غرف نوم':'Bedrooms','حمام':'Bathroom','حمامات':'Bathrooms','مغاسل ضيوف':'Guest washroom','غرفة عاملة':'Maid\'s room','ممرات':'Corridors','غسيل':'Laundry','غرفة جديدة':'New room'};
+// Items whose rate is an engineering estimate rather than a data sheet or published figure.
+const ESTIMATE = new Set(['cemSpl','sandSpl','cemBk','sandBk','wire','ppr','pvc','acCu','acDr','bprim','cemRf','sandRf','stair','sill','clip','sil','cove','comp','main','hang','stud','screw']);
+const RATE_UI = [['thIn','Interior plaster thickness'],['thOut','Exterior plaster thickness'],['scrTh','Screed thickness'],['blkBag','Blocks per cement bag'],['adhF','Floor tile adhesive'],['adhW','Wall tile adhesive'],['tj','Tile joint width'],['rollN','Roof membrane layers'],['puttyN','Putty coats'],['pnt','Interior paint coverage'],['pntN','Paint coats'],['wire','Wire per electrical point'],['ppr','Supply pipe per bathroom'],['pvc','Drain pipe per bathroom'],['dw','Door width'],['dh','Door height'],['wTile','Tile waste'],['wCem','Cement and sand waste'],['wGyp','Gypsum waste'],['wPnt','Paint waste']];
+
+let P = null, open = -1, pending = '';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+const unit = u => en() ? UNIT_EN[u] || u : u;
+const itemName = (i, R) => { if (!en()) return i.name; const n = ITEM_EN[i.k][0]; return typeof n === 'function' ? n(R) : n; };
+const roomName = r => en() ? ROOM_EN[r.name] || r.name : r.name;
+const field = (id, label, val, at, ph = '') => `<label for="${id}">${label}<input id="${id}" ${at} inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${esc(val)}"></label>`;
+const pick = (id, label, opts, val, at) => `<label for="${id}">${label}<select id="${id}" ${at}>${opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+const sizeText = r => (n0(r.fa) ? `${fmt(n0(r.fa))} ${L('م²', 'm²')}` : `<bdi dir="ltr">${fmt(n0(r.l), 2)} × ${fmt(n0(r.w), 2)}</bdi> ${L('م', 'm')}`);
+// A size typed in centimetres is the usual slip, and it would inflate every quantity.
+const odd = r => n0(r.l) > 30 || n0(r.w) > 30 || n0(r.h) > 9 || n0(r.th) > 9;
+const roomNote = r => odd(r) ? L('المقاس كبير جدًا. تأكد أنه بالمتر وليس بالسنتيمتر.', 'This size is very large. Check it is in metres, not centimetres.') : '';
+
+function drawRooms() {
+  $('qRooms').innerHTML = P.rooms.map((r, i) => {
+    const a = k => `data-r="${i}" data-k="${k}"`, d = k => `q-${i}-${k}`, isOpen = i === open;
+    return `<div class="q-room"><div class="q-head"><button type="button" class="q-tog" data-act="open" data-i="${i}" aria-expanded="${isOpen}"><b id="qn-${i}">${esc(roomName(r))}</b><span id="qs-${i}">${sizeText(r)}</span></button>
+      <div class="q-count" role="group" aria-label="${L('العدد', 'Count')}"><button type="button" data-act="less" data-i="${i}" aria-label="${n0(r.n) > 1 ? L('أقل', 'Fewer') : L('احذف الغرفة', 'Remove room')}">−</button><output>${n0(r.n) || 1}</output><button type="button" data-act="more" data-i="${i}" aria-label="${L('أكثر', 'More')}">+</button></div></div>
+      ${isOpen ? `<div class="q-edit"><div class="q-grid">
+        <label for="${d('name')}">${L('اسم الغرفة', 'Room name')}<input id="${d('name')}" ${a('name')} value="${esc(roomName(r))}"></label>
+        ${field(d('l'), L('الطول (م)', 'Length (m)'), r.l, a('l'))}${field(d('w'), L('العرض (م)', 'Width (m)'), r.w, a('w'))}${field(d('h'), L('الارتفاع (م)', 'Height (m)'), r.h, a('h'))}
+        ${field(d('doors'), L('عدد الأبواب', 'Doors'), r.doors, a('doors'))}${field(d('win'), L('مساحة الشبابيك (م²)', 'Window area (m²)'), r.win, a('win'))}${field(d('elec'), L('نقاط الكهرباء', 'Electrical points'), r.elec, a('elec'))}
+        ${pick(d('floor'), L('الأرضية', 'Floor'), [['tile', L('بورسلان', 'Porcelain')], ['marble', L('رخام', 'Marble')], ['wood', L('باركيه أو SPC', 'Parquet or SPC')], ['none', L('بدون', 'None')]], r.floor, a('floor'))}
+        ${pick(d('wall'), L('الجدران', 'Walls'), [['paint', L('دهان', 'Paint')], ['tile', L('بلاط', 'Tiles')], ['paper', L('ورق جدران', 'Wallpaper')], ['none', L('بدون', 'None')]], r.wall, a('wall'))}
+        ${r.wall === 'tile' ? field(d('th'), L('ارتفاع البلاط (م)', 'Tile height (m)'), r.th ?? '', a('th'), L('للسقف', 'Full height')) : ''}
+        ${pick(d('ceil'), L('السقف', 'Ceiling'), [['gyp', L('جبس بورد ودهان', 'Gypsum board and paint')], ['paint', L('دهان مباشر', 'Paint only')], ['none', L('بدون', 'None')]], r.ceil, a('ceil'))}</div>
+        <div class="q-checks">${[['plaster', L('لياسة', 'Plaster')], ['screed', L('صبة تسوية (سكريد)', 'Screed')], ['wet', L('حمام: عزل وأدوات صحية', 'Bathroom: waterproofing and sanitary')]].map(([k, t]) => `<label><input type="checkbox" id="${d(k)}" ${a(k)}${r[k] ? ' checked' : ''}>${t}</label>`).join('')}</div>
+        <details class="q-odd"${n0(r.fa) || n0(r.fp) ? ' open' : ''}><summary>${L('الغرفة غير مستطيلة؟', 'Not a rectangle?')}</summary><div class="q-grid">${field(d('fa'), L('مساحة الأرضية (م²)', 'Floor area (m²)'), r.fa ?? '', a('fa'))}${field(d('fp'), L('محيط الجدران (م)', 'Wall perimeter (m)'), r.fp ?? '', a('fp'))}</div></details></div>` : ''}
+      <p class="q-err" id="qe-${i}" role="status">${roomNote(r)}</p></div>`;
+  }).join('') || `<p class="q-note">${L('لا توجد غرف بعد. أضف أول غرفة.', 'No rooms yet. Add the first one.')}</p>`;
+}
+
+function drawExt() {
+  const x = P.ext, f = (k, a, e) => field('qx-' + k, L(a, e), x[k] ?? '', `data-x="${k}"`), sizes = TILES.map(t => [t, t.replace('x', '×') + L(' سم', ' cm')]);
+  const groups = [
+    [L('البلاط', 'Tiles'), pick('qx-tileF', L('مقاس بلاط الأرضية', 'Floor tile size'), sizes, x.tileF || '60x60', 'data-x="tileF"') + pick('qx-tileW', L('مقاس بلاط الجدار', 'Wall tile size'), [['', L('مثل الأرضية', 'Same as floor')], ...sizes], x.tileW || '', 'data-x="tileW"') + pick('qx-pat', L('طريقة التركيب', 'Layout'), [['straight', L('مستقيم', 'Straight')], ['diagonal', L('مائل', 'Diagonal')], ['herringbone', L('هيرينجبون', 'Herringbone')]], x.pat || 'straight', 'data-x="pat"') + f('fill', 'دفان تحت البلاط (سم)', 'Sand fill under tiles (cm)')],
+    [L('المباني واللياسة الخارجية', 'Blockwork and exterior plaster'), f('block', 'جدران بلوك (م²)', 'Block walls (m²)') + f('plOut', 'لياسة خارجية (م²)', 'Exterior plaster (m²)') + f('paintO', 'دهان خارجي (م²)', 'Exterior paint (m²)') + f('stone', 'حجر واجهات (م²)', 'Facade stone (m²)') + f('bead', 'زوايا لياسة (م)', 'Corner beads (m)') + f('mesh', 'شبك لياسة (م)', 'Plaster mesh (m)')],
+    [L('السطح', 'Roof'), f('roof', 'عزل مائي (م²)', 'Waterproofing (m²)') + f('roofP', 'طول الدروة (م)', 'Parapet length (m)') + f('roofIns', 'عزل حراري (م²)', 'Thermal insulation (m²)') + f('roofTile', 'بلاط سطح (م²)', 'Roof tiles (m²)')],
+    [L('الدرج والأبواب والشبابيك', 'Stairs, doors and windows'), f('steps', 'عدد درجات السلم', 'Number of steps') + f('stepW', 'عرض الدرجة (م)', 'Step width (m)') + f('doors', 'أبواب للشراء', 'Doors to buy') + f('sill', 'طول جلسات الشبابيك (م)', 'Window sill length (m)')],
+    [L('الجبس والتكييف', 'Gypsum and AC'), f('gyp', 'قواطع جبس بورد (م²)', 'Gypsum partitions (m²)') + f('gypH', 'ارتفاع القواطع (م)', 'Partition height (m)') + f('cove', 'بيت نور (م)', 'Light cove (m)') + f('ac', 'وحدات سبليت', 'Split AC units')]];
+  $('qExt').innerHTML = groups.map(([t, h], i) => `<details class="q-group"${i ? '' : ' open'}><summary>${t}</summary><div class="q-grid">${h}</div></details>`).join('');
+}
+
+function drawRates() {
+  const R = rateMap(P);
+  $('qRates').innerHTML = RATE_UI.map(([k, e]) => { const r = RATES.find(x => x[0] === k); return field('qr-' + k, `${L(r[1], e)} (${unit(r[3])})`, R[k], `data-rate="${k}"`); }).join('');
+}
+
+function drawOut() {
+  const {items, rows, R} = materials(P), total = ks => items.filter(i => ks.includes(i.k)).reduce((s, i) => s + i.gross, 0);
+  const area = rows.reduce((s, r) => s + r.floor * r.n, 0), cement = Math.ceil(total(['cemPl', 'cemBk', 'cemSc', 'cemSpl', 'cemRf']) / 50), sand = total(['sandPl', 'sandBk', 'sandSc', 'sandSpl', 'sandRf', 'fill']), tiles = total(['tileF', 'tileW']), boards = Math.ceil(total(['gypC', 'gypG', 'gypP', 'cove']) / 2.88), paint = total(['pntW', 'pntC', 'pntO']);
+  $('qBig').innerHTML = [[fmt(area, 0), L('م² أرضيات', 'm² floor area')], [fmt(cement, 0), L('كيس أسمنت', 'bags of cement')], [fmt(sand, 0), L('م³ رمل', 'm³ of sand')], [fmt(tiles, 0), L('م² بلاط', 'm² of tiles')], [fmt(boards, 0), L('لوح جبس', 'gypsum boards')], [fmt(paint, 0), L('لتر دهان', 'L of paint')]].filter(b => b[0] !== '0').map(b => `<div><b>${b[0]}</b>${b[1]}</div>`).join('');
+  const was = new Set([...document.querySelectorAll('#qList details[open]')].map(d => d.dataset.k)), first = !document.querySelector('#qList details');
+  $('qList').innerHTML = items.length ? STAGES.filter(s => items.some(i => i.trade === s)).map((s, n) => `<details class="q-group" data-k="s${STAGES.indexOf(s)}"${first ? (n === 0 ? ' open' : '') : was.has('s' + STAGES.indexOf(s)) ? ' open' : ''}><summary>${L(s, STAGE_EN[s])}</summary>${items.filter(i => i.trade === s).map(i => {
+    const same = i.pack === 1 && i.unit === i.packName;
+    return `<details class="q-item" data-k="${i.k}"${was.has(i.k) ? ' open' : ''}><summary><span>${esc(itemName(i, R))}${ESTIMATE.has(i.k) ? ` <small>${L('تقديري', 'estimate')}</small>` : ''}</span><b>${fmt(i.buy, 0)} ${unit(i.packName)}</b></summary><p>${same ? '' : `${L('الكمية بالهالك', 'With waste')}: ${fmt(i.gross)} ${unit(i.unit)}. `}${L('الصافي', 'Net')}: ${fmt(i.net)} ${unit(i.unit)}، ${L('الهالك', 'waste')} ${i.waste}%.<br>${L('الحساب', 'How')}: ${esc(L(i.how, ITEM_EN[i.k][1]))}</p></details>`; }).join('')}</details>`).join('')
+    : `<p class="q-note">${L('أضف غرفة ومقاساتها لتظهر القائمة.', 'Add a room and its sizes to see the list.')}</p>`;
+  if (en()) $('qList').innerHTML = $('qList').innerHTML.replaceAll('،', ',');
+  const baths = rows.reduce((s, r, i) => s + (P.rooms[i].wet ? r.n : 0), 0);
+  const text = L(`السلام عليكم، حسبت كميات التشطيب من الحاسبة في موقعكم وأبغى معاينة وتدقيق للكميات.\nمساحة الأرضيات: ${fmt(area, 0)} م²\nالحمامات: ${baths}\nأسمنت: ${cement} كيس، بلاط: ${fmt(tiles, 0)} م²، جبس: ${boards} لوح، دهان: ${fmt(paint, 0)} لتر\nالحي: `,
+    `Hello, I used the materials calculator on your website and would like a site visit to verify the quantities.\nFloor area: ${fmt(area, 0)} m²\nBathrooms: ${baths}\nCement: ${cement} bags, tiles: ${fmt(tiles, 0)} m², gypsum: ${boards} boards, paint: ${fmt(paint, 0)} L\nDistrict: `);
+  $('qWa').href = 'https://wa.me/966580714346?text=' + encodeURIComponent(text);
+}
+
+const drawAll = () => { const has = !!P; $('qBody').hidden = !has; if (!has) return; drawRooms(); drawExt(); drawRates(); drawOut(); };
+const change = () => { save(); drawOut(); };
+
+function start(key) {
+  P = key === 'empty' ? {rooms: [], ext: {}, rates: {}} : plan(key);
+  open = -1; pending = ''; $('qSwap').hidden = true; $('qList').innerHTML = '';
+  if (key === 'empty') addRoom(); else { save(); drawAll(); }
+  track('calculator_start', {plan: key});
+  $('qBody').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+function addRoom() {
+  P.rooms.push({name: 'غرفة جديدة', l: 4, w: 4, h: 3.2, n: 1, doors: 1, win: 2, floor: 'tile', wall: 'paint', ceil: 'gyp', plaster: true, screed: true, wet: false, elec: 8});
+  open = P.rooms.length - 1; save(); drawAll();
+}
+
+$('qStart').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  // Replacing rooms the visitor has already edited needs a second tap.
+  if (P && P.rooms.length && P.edited && pending !== b.dataset.plan) {
+    pending = b.dataset.plan; $('qSwap').hidden = false;
+    $('qSwap').textContent = L('سيُستبدل ما أدخلته. اضغط على النموذج مرة ثانية للتأكيد.', 'This replaces what you entered. Tap the model again to confirm.');
+    return;
+  }
+  start(b.dataset.plan);
+});
+$('qRooms').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const i = +b.dataset.i, r = P.rooms[i], n = n0(r.n) || 1;
+  if (b.dataset.act === 'open') open = open === i ? -1 : i;
+  else { P.edited = true; if (b.dataset.act === 'more') r.n = n + 1; else if (n > 1) r.n = n - 1; else { P.rooms.splice(i, 1); open = -1; } }
+  const act = b.dataset.act; drawRooms(); change();
+  document.querySelector(`#qRooms [data-act="${act}"][data-i="${Math.min(i, P.rooms.length - 1)}"]`)?.focus({preventScroll: true});
+});
+$('qAdd').addEventListener('click', () => { P.edited = true; addRoom(); $(`q-${open}-name`).select(); });
+$('view-calculator').addEventListener('input', e => {
+  const t = e.target, d = t.dataset;
+  if (d.k) {
+    const r = P.rooms[+d.r]; r[d.k] = t.type === 'checkbox' ? t.checked : t.value;
+    $('qn-' + d.r).textContent = roomName(r); $('qs-' + d.r).innerHTML = sizeText(r); $('qe-' + d.r).textContent = roomNote(r);
+    if (d.k === 'wall') { drawRooms(); $(t.id).focus({preventScroll: true}); }
+  } else if (d.x) { P.ext[d.x] = t.value; if (d.x === 'tileF' || d.x === 'tileW') drawRates(); }
+  else if (d.rate) P.rates[d.rate] = t.value;
+  else return;
+  P.edited = true; change();
+});
+$('qReset').addEventListener('click', () => { P.rates = {}; drawRates(); change(); });
+let shut = [];
+addEventListener('beforeprint', () => { shut = [...document.querySelectorAll('#qList > details:not([open])')]; shut.forEach(d => d.open = true); });
+addEventListener('afterprint', () => { shut.forEach(d => d.open = false); });
+$('qPrint').addEventListener('click', () => { track('calculator_export', {type: 'print'}); print(); });
+$('qCsv').addEventListener('click', () => {
+  const {items, R} = materials(P), q = v => `"${String(v).replaceAll('"', '""')}"`;
+  const head = en() ? ['Stage', 'Material', 'Net', 'Unit', 'Waste %', 'With waste', 'To buy', 'Pack'] : ['المرحلة', 'المادة', 'الصافي', 'الوحدة', 'الهالك %', 'بالهالك', 'للشراء', 'العبوة'];
+  const body = items.map(i => [L(i.trade, STAGE_EN[i.trade]), itemName(i, R), +i.net.toFixed(2), unit(i.unit), i.waste, +i.gross.toFixed(2), i.buy, unit(i.packName)]);
+  const note = [L('كميات تقديرية للتخطيط، تحتاج قياسًا ميدانيًا قبل الشراء. أثر المدماك atharbuild.com', 'Planning estimates. Measure on site before buying. ATHAR AL-MUDMAK atharbuild.com')];
+  const url = URL.createObjectURL(new Blob(['\ufeff' + [head, ...body, [], note].map(r => r.map(q).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = 'athar-materials.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('qMsg').textContent = L('نزل الملف، افتحه في إكسل.', 'Downloaded. Open it in Excel.'); track('calculator_export', {type: 'csv'});
+});
+
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.rooms) && s.ext && s.rates) P = s; } catch (e) {}
+drawAll();
+new MutationObserver(drawAll).observe(page, {attributes: true, attributeFilter: ['dir']});
+}
+</script>
+<script>
+/* Motion layer: hero slideshow, scroll reveal, view fade, header shadow, gallery lightbox. */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hero crossfade slideshow
+  var hero = document.querySelector('.hero');
+  if (hero){
+    var slides = [hero.querySelector('img')].concat(Array.prototype.slice.call(hero.querySelectorAll('.hero-slide')));
+    var cur = 0;
+    // slide 0 is the in-flow image and always sits underneath; the others fade in over it
+    function go(n){
+      slides.forEach(function(s, i){ if (i) s.classList.toggle('on', i === n); });
+      var s = slides[n]; s.classList.remove('kb'); void s.offsetWidth; s.classList.add('kb');
+      cur = n;
+    }
+    go(0);
+    if (!reduce && slides.length > 1){
+      setInterval(function(){
+        if (document.hidden || hero.offsetParent === null) return;
+        go((cur + 1) % slides.length);
+      }, 6000);
+    }
+  }
+
+  // header shadow
+  var nav = document.querySelector('header.nav');
+  function onScroll(){ if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // scroll reveal
+  var sel = '.pcard, .view section h2, .view .lead, .pgallery, .pmore img, .service, .service-mini, .pillar, .trace, .project-meta-row, .contact-item, .ctaband';
+  var io = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08}) : null;
+  function arm(root){
+    if (!io) return;
+    var els = root.querySelectorAll(sel);
+    Array.prototype.forEach.call(els, function(el){
+      if (el.closest('.hero') || el.classList.contains('in')) return;
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = (Math.min(sibs, 5) * 0.07) + 's';
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+
+  function current(){ return document.querySelector('.view:not([hidden])'); }
+  function onRoute(){
+    var v = current(); if (!v) return;
+    if (!reduce){ v.classList.remove('entering'); void v.offsetWidth; v.classList.add('entering'); }
+    // a background tab never reports intersections, so only hide content while the page is visible
+    if (!document.hidden) arm(v);
+  }
+  window.addEventListener('hashchange', function(){ setTimeout(onRoute, 0); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) onRoute(); });
+  onRoute();
+
+  // lightbox for project galleries
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
+  lb.innerHTML = '<img loading="lazy" alt=""><button class="lb-close" aria-label="Close">&times;</button><button class="lb-prev" aria-label="Previous">&#8249;</button><button class="lb-next" aria-label="Next">&#8250;</button><div class="lb-count"></div>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count'), list = [], idx = 0;
+  function show(i){
+    idx = (i + list.length) % list.length;
+    lbImg.style.opacity = 0;
+    var src = list[idx].currentSrc || list[idx].src;
+    var pre = new Image(); pre.onload = function(){ lbImg.src = src; lbImg.alt = list[idx].alt; lbImg.style.opacity = 1; }; pre.src = src;
+    lbCount.textContent = (idx + 1) + ' / ' + list.length;
+    var multi = list.length > 1;
+    lb.querySelector('.lb-prev').hidden = !multi; lb.querySelector('.lb-next').hidden = !multi;
+  }
+  function open(img){
+    var v = img.closest('.view');
+    list = Array.prototype.slice.call(v.querySelectorAll('.pgallery img, .pmore img'));
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    show(list.indexOf(img));
+  }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('click', function(e){
+    var img = e.target.closest && e.target.closest('.pgallery img, .pmore img');
+    if (img) open(img);
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function(){ show(idx - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function(){ show(idx + 1); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+<!-- athar:track (edit tools/track.html, then run tools/genpages.py) -->
+<script>
+(function(){
+  var GA_ID = 'G-0E1T4M3D55'; // Google Analytics 4 measurement ID (G-XXXXXXX). Empty = off.
+  if (GA_ID) {
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA_ID);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a || !window.gtag) return;
+    gtag('event', 'whatsapp_click', { page_path: location.pathname + location.hash, link_place: a.getAttribute('data-wa') || a.className || 'link' });
+  }, true);
+})();
+</script>
+<!-- /athar:track -->
+</body>
+</html>

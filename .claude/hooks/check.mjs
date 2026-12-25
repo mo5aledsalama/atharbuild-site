@@ -16,8 +16,8 @@ const report = (lines) => {
 
 if (process.argv[2] === "generated") {
   const file = path.relative(root, path.resolve(root, input.tool_input?.file_path ?? "")).replaceAll("\\", "/");
-  if (/^(projects\/.+|facades)\/index\.html$/.test(file)) {
-    report([`${file} is generated and will be overwritten. Edit index.html or tools/facades-body.html, then run python3 tools/genpages.py.`]);
+  if (/^(projects\/.+|facades|calculator)\/index\.html$/.test(file)) {
+    report([`${file} is generated and will be overwritten. Edit index.html, tools/facades-body.html or tools/calculator-*, then run python3 tools/genpages.py.`]);
   }
 } else if (!input.stop_hook_active) {
   // stop_hook_active means Claude was already sent back once, so do not loop.
@@ -33,7 +33,7 @@ if (process.argv[2] === "generated") {
   }
 
   if (changed.some((f) => /\.html$|^images\//.test(f))) {
-    const pages = ["index.html", "facades/index.html", ...readdirSync(path.join(root, "projects")).map((d) => `projects/${d}/index.html`)];
+    const pages = ["index.html", "facades/index.html", "calculator/index.html", ...readdirSync(path.join(root, "projects")).map((d) => `projects/${d}/index.html`)];
     for (const page of pages.filter((p) => existsSync(path.join(root, p)))) {
       const html = readFileSync(path.join(root, page), "utf8");
       if (/midmak/i.test(html)) problems.push(`${page}: brand name must be ATHAR AL-MUDMAK`);
