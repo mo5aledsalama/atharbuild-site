@@ -155,6 +155,67 @@ open(os.path.join(root, 'facades', 'index.html'), 'w', encoding='utf-8', newline
 urls.insert(0, f_url)
 print('facades | landing page')
 
+# Materials calculator: /calculator/ (tools/calculator-body.html, .css, -engine.js, -ui.js)
+def tool(name): return open(os.path.join(root, 'tools', name), encoding='utf-8').read().strip()
+cb = rootify(tool('calculator-body.html'))
+c_url = 'https://atharbuild.com/calculator/'
+c_title = 'حاسبة كميات مواد التشطيب للفلل والشقق | أثر المدماك'
+c_desc = 'احسب كميات مواد تشطيب بيتك مجانًا: أسمنت وبلاط وجبس بورد ودهان وعزل وتأسيس، بالهالك وعدد العبوات، من مقاسات الغرف. بدون تسجيل.'
+c_faq = [(strip(q), strip(a)) for q, a in re.findall(r'<summary><span class="ar">(.*?)</span>.*?</summary><p><span class="ar">(.*?)</span>', cb, re.S)]
+c_ld = json.dumps([
+  {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'حاسبة كميات مواد التشطيب', 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Web', 'inLanguage': ['ar', 'en'], 'isAccessibleForFree': True, 'url': c_url,
+   'provider': {'@type': 'HomeAndConstructionBusiness', 'name': 'أثر المدماك', 'alternateName': 'ATHAR AL-MUDMAK', 'url': 'https://atharbuild.com/'}},
+  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+   {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c_faq]}
+], ensure_ascii=False, separators=(',', ':'))
+c_js = re.sub(r'(?m)^if \(typeof module.*$', '', tool('calculator-engine.js')) + '\n' + tool('calculator-ui.js')
+page = f'''<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{attr(c_title)}</title>
+<meta name="description" content="{attr(c_desc)}">
+<link rel="canonical" href="{c_url}">
+<link rel="icon" type="image/png" href="/images/site/603319a82a.png">
+<meta name="theme-color" content="#182824">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أثر المدماك — ATHAR AL-MUDMAK">
+<meta property="og:title" content="{attr(c_title)}">
+<meta property="og:description" content="{attr(c_desc)}">
+<meta property="og:url" content="{c_url}">
+<meta property="og:image" content="https://atharbuild.com/images/onsite/developer-villa-finished.jpg">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{c_ld}</script>
+{fonts}
+{css}
+<style>.faq details{{border-top:1px solid rgba(0,0,0,.12); padding:16px 0}}.faq summary{{cursor:pointer; font-weight:600; font-size:17px}}.faq details p{{margin:10px 0 0; opacity:.85}}
+{tool('calculator.css')}</style>
+</head>
+<body>
+<div class="page" dir="rtl" id="page">
+{header}
+{menu}
+<main>
+{cb}
+</main>
+{footer}
+{wa}
+</div>
+{navjs}
+<script>
+{c_js}
+</script>
+{motion}
+{track}
+</body>
+</html>'''
+os.makedirs(os.path.join(root, 'calculator'), exist_ok=True)
+open(os.path.join(root, 'calculator', 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
+urls.insert(1, c_url)
+print('calculator | landing page')
+
 # Redirect stubs: old URL -> new URL (GitHub Pages has no server-side redirects)
 rp = os.path.join(root, 'tools', 'redirects.json')
 if os.path.exists(rp):

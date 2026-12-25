@@ -1,0 +1,62 @@
+#view-calculator .pagehero{padding-inline:20px}
+.q-sec{padding-block:26px}
+#qBody,#qOut{scroll-margin-top:72px}
+.view section.q-sec:first-of-type{padding-top:18px}
+.q-note{font-size:14px; color:var(--olive-soft); margin:0 0 16px; max-width:62ch}
+.q-start{display:grid; grid-template-columns:repeat(5,1fr); gap:12px}
+.q-start button{text-align:start; background:transparent; color:var(--olive); border:1px solid var(--grey); border-top:3px solid var(--copper); padding:14px; font-size:13px; line-height:1.6; cursor:pointer; min-width:0}
+.q-start button b{display:block; font-size:17px}
+.q-start button:hover{background:color-mix(in srgb, var(--copper) 12%, transparent)}
+.q-start + .q-note{margin-top:14px; font-weight:600}
+.q-room{border-top:1px solid color-mix(in srgb, var(--grey) 45%, transparent)}
+.q-room:last-child{border-bottom:1px solid color-mix(in srgb, var(--grey) 45%, transparent); margin-bottom:18px}
+.q-head{display:flex; align-items:center; gap:12px}
+.q-tog{flex:1; min-width:0; min-height:56px; display:flex; flex-wrap:wrap; gap:2px 14px; align-items:center; align-content:center; background:none; border:0; padding:8px 0; color:var(--olive); font-size:14px; text-align:start; cursor:pointer}
+.q-tog b{font-size:16px}
+.q-tog::before{content:"+"; width:18px; font-size:20px; line-height:1; text-align:center}
+.q-tog[aria-expanded="true"]::before{content:"−"}
+.q-count{display:flex; align-items:center; flex:none}
+.q-count button{width:44px; height:44px; font-size:20px; line-height:1; background:transparent; color:var(--olive); border:1px solid var(--grey); border-radius:3px; cursor:pointer}
+.q-count output{min-width:34px; text-align:center; font-weight:700; font-variant-numeric:tabular-nums}
+.q-edit{padding:4px 0 18px}
+.q-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px 12px; align-items:end}
+.q-grid label{font-size:13px; font-weight:600; min-width:0}
+.q-grid input,.q-grid select{display:block; width:100%; min-height:46px; margin-top:4px; padding:6px 10px; font:400 16px var(--font-ar); color:var(--olive); background:color-mix(in srgb, var(--ivory) 70%, #fff 30%); border:1px solid var(--grey); border-radius:3px}
+.q-grid ::placeholder{color:var(--grey)}
+.q-checks{display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:12px}
+.q-checks label{display:flex; align-items:center; gap:8px; min-height:44px; font-size:14px}
+.q-checks input{width:22px; height:22px; accent-color:var(--copper)}
+.q-err{margin:0; font-size:14px; font-weight:600; color:#A3341F}
+.q-err:not(:empty){padding-bottom:12px}
+.q-odd summary,.q-group>summary,.q-adv>summary{cursor:pointer; min-height:44px; display:flex; align-items:center; gap:10px}
+.q-odd summary{font-size:14px; text-decoration:underline; text-underline-offset:4px}
+.q-group>summary,.q-adv>summary{font-weight:700; font-size:16px; padding:8px 0; border-top:1px solid color-mix(in srgb, var(--grey) 45%, transparent)}
+.q-group>summary::before,.q-adv>summary::before{content:"+"; width:18px; text-align:center; font-size:20px; line-height:1}
+.q-group[open]>summary::before,.q-adv[open]>summary::before{content:"−"}
+.q-group summary::-webkit-details-marker,.q-adv summary::-webkit-details-marker{display:none}
+.q-group>.q-grid{padding:6px 0 22px}
+.q-big{display:grid; grid-template-columns:repeat(6,1fr); gap:14px 18px; margin:0 0 26px; font-size:13px}
+.q-big b{display:block; font-size:30px; line-height:1.25; font-variant-numeric:tabular-nums}
+.q-item summary{display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:46px; padding:6px 0; cursor:pointer; font-size:15px; border-top:1px dotted color-mix(in srgb, var(--grey) 45%, transparent)}
+.q-item summary b{flex:none; max-width:48%; text-align:end; font-variant-numeric:tabular-nums}
+.q-item small{font-size:12px; color:var(--grey); white-space:nowrap}
+.q-item p{margin:0 0 12px; font-size:13px; color:var(--olive-soft)}
+.q-group[open]{padding-bottom:12px}
+.q-warn{border-inline-start:3px solid var(--copper); padding-inline-start:14px; margin:26px 0 20px; font-size:14px; max-width:70ch}
+.q-act{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:26px}
+.q-act .q-note{margin:0}
+.q-line{background:transparent; border-color:var(--grey); color:var(--olive)}
+.q-adv .q-grid{padding:10px 0 18px}
+.q-start button:focus-visible,.q-tog:focus-visible,.q-count button:focus-visible,.q-grid :focus-visible,.q-checks :focus-visible,#view-calculator summary:focus-visible{outline:2px solid var(--copper); outline-offset:2px}
+.q-print{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q-err{color:#F0988A}:root:not([data-theme="light"]) .q-grid :is(input,select){background:#1E2C28}}
+@media (max-width:860px){.q-start{grid-template-columns:1fr 1fr}.q-big{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.q-grid{grid-template-columns:1fr 1fr}.q-act .btn{width:100%; justify-content:center; min-height:48px}.q-big b{font-size:26px}}
+/* The page has its own WhatsApp button, and on phones the floating one covers the quantities. */
+@media (max-width:760px){body:has(#qBody:not([hidden])) .wa-fab{display:none}}
+@media print{
+  :root,:root:not([data-theme="light"]){--ivory:#fff; --olive:#182824; --olive-soft:#223531; --grey:#68685F; color-scheme:light}
+  header.nav,.mobilemenu,footer,.wa-fab,.pagehero,.q-act,.q-adv,.faq,#view-calculator>section,#qBody>section:not(#qOut){display:none!important}
+  .q-print{display:flex; justify-content:space-between; border-bottom:2px solid var(--copper); padding-bottom:8px; margin-bottom:16px}
+  .q-item summary{min-height:0; padding:3px 0; font-size:12px}.q-item summary b{max-width:none}.q-group>summary{min-height:0; font-size:14px; break-after:avoid}.q-group>summary::before,.q-group[open]>summary::before{content:""; width:0}.page{min-height:0; background:none}.q-sec{padding-block:0}.q-item{break-inside:avoid}.rv{opacity:1!important; transform:none!important}
+}
