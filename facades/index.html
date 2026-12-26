@@ -557,6 +557,107 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
   </section>
 
+  <section id="visit">
+    <div class="wrap">
+      <div class="vq" data-vq>
+        <span class="eyebrow">SITE VISIT</span>
+        <h2><span class="ar">جهّز طلب معاينتك في 30 ثانية</span><span class="en" hidden>Prepare your site visit request in 30 seconds</span></h2>
+        <p class="vq-sub"><span class="ar">اختار اللي يناسبك، ونجهّز لك رسالة واتساب واضحة بطلبك. المعاينة بدون التزام.</span><span class="en" hidden>Pick what fits and we'll prepare a clear WhatsApp message with your request. The visit comes with no obligation.</span></p>
+
+        <fieldset class="vq-q" data-q="work">
+          <legend><span class="ar">1. إيش الشغل اللي تحتاجه؟</span><span class="en" hidden>1. What do you need?</span></legend>
+          <label><input type="radio" name="vq-work" value="تنفيذ واجهة فيلا جديدة" data-en="new villa facade"><span><span class="ar">واجهة فيلا جديدة</span><span class="en" hidden>New villa facade</span></span></label>
+          <label><input type="radio" name="vq-work" value="تجديد واجهة فيلا قائمة" data-en="renovating an existing facade"><span><span class="ar">تجديد واجهة قديمة</span><span class="en" hidden>Renovate an old facade</span></span></label>
+          <label><input type="radio" name="vq-work" value="سور ومدخل" data-en="boundary wall and entrance"><span><span class="ar">سور ومدخل</span><span class="en" hidden>Boundary wall &amp; entrance</span></span></label>
+        </fieldset>
+
+        <fieldset class="vq-q" data-q="material">
+          <legend><span class="ar">2. الخامة اللي في بالك</span><span class="en" hidden>2. Material you have in mind</span></legend>
+          <label><input type="radio" name="vq-material" value="حجر طبيعي" data-en="natural stone"><span><span class="ar">حجر طبيعي</span><span class="en" hidden>Natural stone</span></span></label>
+          <label><input type="radio" name="vq-material" value="GRC" data-en="GRC"><span>GRC</span></label>
+          <label><input type="radio" name="vq-material" value="كلادينج" data-en="cladding"><span><span class="ar">كلادينج</span><span class="en" hidden>Cladding</span></span></label>
+          <label><input type="radio" name="vq-material" value="محتاج مساعدة في الاختيار" data-en="help me choose"><span><span class="ar">ساعدوني أختار</span><span class="en" hidden>Help me choose</span></span></label>
+        </fieldset>
+
+        <fieldset class="vq-q" data-q="stage">
+          <legend><span class="ar">3. الفيلا حاليًا</span><span class="en" hidden>3. The villa right now</span></legend>
+          <label><input type="radio" name="vq-stage" value="لسه على المخطط" data-en="still on drawings"><span><span class="ar">لسه على المخطط</span><span class="en" hidden>Still on drawings</span></span></label>
+          <label><input type="radio" name="vq-stage" value="عظم" data-en="shell structure"><span><span class="ar">عظم</span><span class="en" hidden>Shell structure</span></span></label>
+          <label><input type="radio" name="vq-stage" value="مسكونة" data-en="lived in"><span><span class="ar">مسكونة</span><span class="en" hidden>Lived in</span></span></label>
+        </fieldset>
+
+        <fieldset class="vq-q" data-q="when">
+          <legend><span class="ar">4. متى تبغى تبدأ؟</span><span class="en" hidden>4. When do you want to start?</span></legend>
+          <label><input type="radio" name="vq-when" value="خلال شهر" data-en="within a month"><span><span class="ar">خلال شهر</span><span class="en" hidden>Within a month</span></span></label>
+          <label><input type="radio" name="vq-when" value="خلال 1 إلى 3 شهور" data-en="in 1 to 3 months"><span><span class="ar">1 إلى 3 شهور</span><span class="en" hidden>1–3 months</span></span></label>
+          <label><input type="radio" name="vq-when" value="لسه بدري" data-en="later"><span><span class="ar">لسه بدري</span><span class="en" hidden>Later</span></span></label>
+        </fieldset>
+
+        <label class="vq-area"><span><span class="ar">5. الحي (اختياري)</span><span class="en" hidden>5. District (optional)</span></span>
+          <input type="text" name="vq-area" maxlength="40" autocomplete="off" placeholder="مثال: الملقا" data-ph-en="e.g. Al Malqa">
+        </label>
+
+        <a class="btn btn-copper vq-send" data-wa="facades-visit-form" href="https://wa.me/966580714346" target="_blank" rel="noopener"><span class="ar">ابعت طلب المعاينة على واتساب</span><span class="en" hidden>Send the visit request on WhatsApp</span></a>
+        <p class="vq-note"><span class="ar">ماتنحفظ أي بيانات في الموقع. الرسالة بتفتح في واتساب وإنت اللي تبعتها.</span><span class="en" hidden>Nothing is stored on the site. The message opens in WhatsApp and you send it yourself.</span></p>
+      </div>
+    </div>
+  </section>
+  <style>
+    .vq{border:1px solid rgba(178,127,86,.35); border-radius:14px; padding:26px 22px; background:rgba(217,199,172,.14)}
+    .vq h2{margin:6px 0 6px}
+    .vq-sub{margin:0 0 18px; opacity:.85}
+    .vq-q{border:0; margin:0 0 16px; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+    .vq-q legend{font-weight:600; margin-bottom:8px; width:100%; padding:0}
+    .vq-q label{cursor:pointer}
+    .vq-q input{position:absolute; opacity:0; pointer-events:none}
+    .vq-q label > span{display:inline-block; padding:9px 14px; border:1px solid rgba(104,104,95,.45); border-radius:999px; font-size:15px; line-height:1.3; transition:background .15s,border-color .15s}
+    .vq-q input:checked + span{background:var(--copper); border-color:var(--copper); color:#fff}
+    .vq-q input:focus-visible + span{outline:2px solid var(--copper); outline-offset:2px}
+    .vq-area{display:flex; flex-direction:column; gap:8px; font-weight:600; margin:0 0 20px; max-width:360px}
+    .vq-area input{font:inherit; font-weight:400; padding:11px 14px; border:1px solid rgba(104,104,95,.45); border-radius:10px; background:transparent; color:inherit}
+    .vq-send{display:inline-flex}
+    .vq-note{font-size:13px; opacity:.7; margin:12px 0 0}
+  </style>
+  <script>
+  (function(){
+    var box = document.querySelector('[data-vq]'); if (!box) return;
+    var send = box.querySelector('.vq-send'), area = box.querySelector('[name="vq-area"]');
+    var isEn = function(){ return document.querySelector('.vq-send .en') && !document.querySelector('.vq-send .en').hidden; };
+    var pick = function(n){ var i = box.querySelector('[name="vq-' + n + '"]:checked'); return i ? i : null; };
+    function build(){
+      var w = pick('work'), m = pick('material'), s = pick('stage'), t = pick('when'), a = (area.value || '').trim().slice(0, 40);
+      var lines;
+      if (isEn()) {
+        lines = ['Hello, I would like a site visit for my villa facade.'];
+        if (w) lines.push('Work: ' + w.getAttribute('data-en'));
+        if (m) lines.push('Material: ' + m.getAttribute('data-en'));
+        if (s) lines.push('Villa now: ' + s.getAttribute('data-en'));
+        if (t) lines.push('Start: ' + t.getAttribute('data-en'));
+        lines.push('District: ' + (a || ''));
+      } else {
+        lines = ['السلام عليكم، أبغى معاينة لواجهة فيلتي.'];
+        if (w) lines.push('الشغل: ' + w.value);
+        if (m) lines.push('الخامة: ' + m.value);
+        if (s) lines.push('الفيلا حاليًا: ' + s.value);
+        if (t) lines.push('البدء: ' + t.value);
+        lines.push('الحي: ' + (a || ''));
+      }
+      send.href = 'https://wa.me/966580714346?text=' + encodeURIComponent(lines.join('\n'));
+    }
+    box.addEventListener('change', build); box.addEventListener('input', build);
+    send.addEventListener('click', function(){
+      build();
+      if (window.gtag) {
+        var v = function(n){ var i = pick(n); return i ? i.getAttribute('data-en') : 'none'; };
+        gtag('event', 'visit_request', { work: v('work'), material: v('material'), stage: v('stage'), start: v('when'), has_area: area.value.trim() ? 'yes' : 'no' });
+      }
+    });
+    var langObs = new MutationObserver(function(){ area.placeholder = isEn() ? area.getAttribute('data-ph-en') : 'مثال: الملقا'; build(); });
+    langObs.observe(send.querySelector('.en'), { attributes: true, attributeFilter: ['hidden'] });
+    build();
+  })();
+  </script>
+
   <section>
     <div class="wrap faq">
       <h2><span class="ar">أسئلة شائعة</span><span class="en" hidden>FAQ</span></h2>
