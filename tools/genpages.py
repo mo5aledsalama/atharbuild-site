@@ -152,7 +152,30 @@ page = f'''<!doctype html>
 </html>'''
 os.makedirs(os.path.join(root, 'facades'), exist_ok=True)
 open(os.path.join(root, 'facades', 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
+
+# Facade styles page: /facades/styles/ (body in tools/styles-body.html)
+sb = rootify(open(os.path.join(root, 'tools', 'styles-body.html'), encoding='utf-8').read().strip())
+s_url = 'https://atharbuild.com/facades/styles/'
+s_title = 'طرز واجهات الفلل في الرياض: مودرن، نيوكلاسيك، كلاسيك — أثر المدماك'
+s_desc = 'أمثلة واجهات فلل مودرن ونيوكلاسيك وكلاسيك بالحجر والـ GRC والكلادينج من تصاميم أثر المدماك في الرياض. اختار الطراز واطلب معاينة لفيلتك.'
+s_faq = [(strip(q), strip(a)) for q, a in re.findall(r'<summary><span class="ar">(.*?)</span>.*?</summary><p><span class="ar">(.*?)</span>', sb, re.S)]
+s_ld = json.dumps([
+  {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+   {'@type': 'ListItem', 'position': 1, 'name': 'أثر المدماك', 'item': 'https://atharbuild.com/'},
+   {'@type': 'ListItem', 'position': 2, 'name': 'تنفيذ واجهات الفلل', 'item': f_url},
+   {'@type': 'ListItem', 'position': 3, 'name': 'طرز الواجهات', 'item': s_url}]},
+  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+   {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in s_faq]}
+], ensure_ascii=False, separators=(',', ':'))
+s_css = f_css + '<style>.st-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.st-jump a{padding:9px 16px;border:1px solid rgba(178,127,86,.55);border-radius:999px;text-decoration:none;color:inherit;font-weight:600}.st-block{scroll-margin-top:90px}.st-num{display:block;margin-top:10px;color:var(--copper);letter-spacing:.08em;font-size:13px}.st-desc{max-width:760px;opacity:.85;margin:8px 0 18px}.st-cta{margin-top:18px;display:inline-flex}</style>'
+s_jump = "<script>document.querySelectorAll('.st-jump a').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById('st-'+a.getAttribute('data-st'));if(t){e.preventDefault();e.stopPropagation();t.scrollIntoView({behavior:'smooth'});}},true);});</script>"
+spage = page.replace(attr(f_title), attr(s_title)).replace(attr(f_desc), attr(s_desc)).replace(f_url, s_url).replace(f_ld, s_ld).replace(f_css, s_css).replace(fb, sb + '\n' + s_jump).replace('/images/onsite/developer-villa-finished.jpg', '/images/neoclassic-villa-750/01.jpg')
+assert sb in spage and s_title in spage
+os.makedirs(os.path.join(root, 'facades', 'styles'), exist_ok=True)
+open(os.path.join(root, 'facades', 'styles', 'index.html'), 'w', encoding='utf-8', newline='\n').write(spage)
 urls.insert(0, f_url)
+urls.insert(1, s_url)
+print('facades/styles | style guide')
 print('facades | landing page')
 
 # Redirect stubs: old URL -> new URL (GitHub Pages has no server-side redirects)
